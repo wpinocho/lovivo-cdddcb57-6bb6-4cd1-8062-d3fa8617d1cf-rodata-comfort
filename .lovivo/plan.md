@@ -4,9 +4,9 @@
 - Marca premium de equipo para motociclistas mexicanos. **Nombre público: "RODATA"** (NUNCA "rodata.mx"). Dominio oficial: **https://rodata.store**
 - Producto principal: Rodata One — soporte lumbar (MX$799). **compare_at $1,339 (40% OFF) CONFIRMADO intencional por cliente 2026-10-10.**
 - Slug: `soporte-lumbar-rodata-one` (id `400026a2-c277-407c-abbb-d1683f415120`)
-- **5 tallas (opción `Talla`, desde 2026-12-01)**: valores tipo "S (68-85cm)" … "XXL(137-160cm)". IDs: S `37d48c11-…`, M `b6995a9e-…`, L `f4e5d229-…`, XL `f69e66aa-…`, XXL `f9a86438-8b0b-4a58-9f90-74667b453100` (XXL SIN compare_at a nivel variante). Todas $799. `track_inventory: false`. `cost: 209`.
+- **5 tallas (opción `Talla`, corregidas 2026-12-01)**: "S (60-75cm)", "M (75-90 cm)", "L (90-100 cm)", "XL (100-115 cm)", "XXL (115-135 cm)". IDs: S `37d48c11-…`, M `b6995a9e-…`, L `f4e5d229-…`, XL `f69e66aa-…`, XXL `f9a86438-8b0b-4a58-9f90-74667b453100`. Todas $799, compare_at $1,339 (XXL incluida). `track_inventory: false`. `cost: 209`.
 - **DUPLICADO (lo vende la URL regalo)**: id `00155506-c9ce-4e2c-b299-296b948f3254`, slug `soporte-lumbar-rodata-one-899` (slug viejo, no cambiar), tags `lumbar,rodata,no-listar,buen-fin`.
-  $799, compare_at $1,339. Variantes: S `829e3472-…`, M `16bbcf62-…`, L `c7a52514-…`, XL `dd8cee2f-…`, XXL `c0ecb11a-2f55-421d-bc4b-446cf8a08de2`.
+  $799, compare_at $1,339. Mismas tallas/medidas. Variantes: S `829e3472-…`, M `16bbcf62-…`, L `c7a52514-…`, XL `dd8cee2f-…`, XXL `c0ecb11a-2f55-421d-bc4b-446cf8a08de2`.
   `GiftLanding` usa compare_at del duplicado; si faltara, cae al del producto ORIGINAL.
 - **Tallas más vendidas: L y XL** → PDP preselecciona L. **Reseñas publicadas: 168** (reales). Rating ≈ **4.6**.
 - **Pedidos: "más de 1,000"** (dato del dueño 2026-11-11, usado en advertorial).
@@ -24,7 +24,7 @@
 - Dark theme: `brand-carbon` #111315, `brand-graphite` #1D2125, `brand-steel` #5E6670, `brand-smoke` #C7CDD3, `brand-offwhite` #F5F7F8
 - Amber: `brand-amber` #C98B2E / `brand-amber-light` #E5A842 — único acento. Sora (headings), Inter (body).
 - **Identidad pública — `src/lib/brand.ts`**. Páginas legales: `PolicyLayout.tsx`.
-- **Guía de tallas = FUENTE ÚNICA `src/lib/size-guide.ts`** (SIZE_GUIDE, getSizeKey, findSizeRow, SIZE_GUIDE_INLINE para FAQs). Botones = `src/components/pdp/SizeButtons.tsx` (todas las tallas en UN renglón, columnas = nº de tallas, botón muestra rango sin "cm"). Si cambian medidas → editar SOLO size-guide.ts.
+- **Guía de tallas = FUENTE ÚNICA `src/lib/size-guide.ts`** (SIZE_GUIDE, getSizeKey, findSizeRow, SIZE_GUIDE_INLINE para FAQs). Botones = `src/components/pdp/SizeButtons.tsx` (todas las tallas en UN renglón). **Las medidas NO salen del Dashboard: si el cliente cambia nombres de variantes, revisar con list-data y editar SOLO size-guide.ts.**
 - Imágenes Supabase: `render/image/public` + `?width=xxx&quality=75`
 - **Landings/PDP dedicadas**: forkear `ProductPageUI`/`DeliveryPDPUI` + ruta estática antes de `/productos/:slug`.
 - **PDP regalo = MISMA `ProductPageUI` con prop `giftOffer`**. Bloques en `src/components/gift/GiftPDPBlocks.tsx`. NO volver a forkear.
@@ -47,9 +47,9 @@
 
 ## Active Plan
 
-### 📏 Talla XXL + medidas nuevas (HECHO 2026-12-01)
-- S 68–85 · M 85–103 · L 103–120 · XL 120–137 · XXL 137–160 cm. 5 botones en un renglón en PDP normal, URL regalo y /repartidores; tabla y FAQs actualizadas.
-- Pendiente cliente: ¿L sigue siendo la talla a preseleccionar con las medidas nuevas? XXL del producto principal sin compare_at de variante (verificar que se vea tachado).
+### 📏 Tallas corregidas (HECHO 2026-12-01)
+- S 60–75 · M 75–90 · L 90–100 · XL 100–115 · XXL 115–135 cm (2ª corrección del cliente). 5 botones en un renglón en PDP normal, URL regalo y /repartidores; tabla y FAQs salen de size-guide.ts.
+- Pendiente cliente: ¿L sigue siendo la talla a preseleccionar?
 
 ### 🎁 URL regalo "hasta agotar" (CONSTRUIDO 2026-11-19)
 - URL `/productos/soporte-lumbar-rodata-one-regalo` ACTIVA sin fecha. $799 tachado $1,339 + muñequeras gratis.
@@ -63,6 +63,7 @@
 ### 🏠 Formulario dirección MX (PLANEADO — esperando OK). PDP Muñequeras / Merchant Center — pendiente cliente.
 
 ## Recent Changes
+- **📏 Tallas corregidas otra vez según variantes del Dashboard: S 60–75 … XXL 115–135 (2026-12-01)**.
 - **📏 Talla XXL + medidas nuevas: guía central `size-guide.ts`, botones `SizeButtons` en 1 renglón (PDP, regalo, repartidores), FAQs (2026-12-01)**.
 - **🎁 URL regalo reactivada sin fecha: interruptor `GIFT_OFFER_ENABLED`, urgencia "últimas piezas", quitados logo y QR Buen Fin (2026-11-19)**.
 - **🛍️ Logo Buen Fin: nuevo archivo oficial sin fondo, dentro de la foto (2026-11-11)**.
@@ -77,7 +78,6 @@
 - **💰 URL regalo vende duplicado Rodata One + regalo (2026-10-26)**.
 - **💳 Checkout: totales desde el pedido + descuento manual + prellenado (2026-10-12)**.
 - **📐 Fix h1 2 líneas + hueco arriba de título (2026-10-10)**.
-- **⭐ +2 reseñas con foto, modal filtro por estrellas (2026-10-10)**.
 
 ## Image Inventory
 - `SB_PROD` = `https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/product-images/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf`
@@ -93,9 +93,8 @@
 - Repartidor real: `SB_MSG/1787249204164-*`, `1787251752010-*`. DEPRECADAS `SB_PROD/dlv-*.webp`.
 
 ## Known Issues
-- **XXL del producto principal sin compare_at de variante (2026-12-01)** — si al elegir XXL no sale tachado $1,339, ponerlo en Dashboard.
 - **imagegen sin créditos (2026-11-11)**: Gemini 402 RESOURCE_EXHAUSTED.
-- **`GiftPDPUI.tsx` y `GiftCountdown.tsx` siguen en el repo sin uso** (GiftPDPUI aún con tallas viejas, no se usa) — borrar. `DeliveryLandingUI.tsx` tampoco se usa en rutas.
+- **`GiftPDPUI.tsx` y `GiftCountdown.tsx` siguen en el repo sin uso** — borrar. `DeliveryLandingUI.tsx` tampoco se usa en rutas.
 - Checkout links de pago (2026-10-12): sin QA con link real.
 - "4.9 · +800 riders" hardcodeado en `StripePayment.tsx` y barra superior → alinear con `REVIEW_STATS`.
 - Checkout: etiquetas Stripe confusas + sin Colonia. `clients-upsert` 400. "Garantía 30 días" en `StripePayment.tsx`/`DeliveryLandingUI.tsx`. Código `DEDE` 98%. `useURLCartLoader` roto.
