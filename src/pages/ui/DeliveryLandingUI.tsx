@@ -8,6 +8,7 @@ import {
   Clock, Wallet, Wind, SlidersHorizontal, Layers,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SIZE_GUIDE, getSizeKey, SIZE_GUIDE_INLINE } from "@/lib/size-guide"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import type { useProductLogic } from "@/components/headless/HeadlessProduct"
 import { getDeliveryRangeLong } from "@/lib/delivery-estimate"
@@ -29,18 +30,11 @@ const AVATAR_2 = `${SB_PROD}/avatar-jorge-v3.webp?width=72&height=72&resize=cove
 const AVATAR_3 = `${SB_PROD}/avatar-andres-v3.webp?width=72&height=72&resize=cover&quality=80`
 
 // ── Helpers ──
-const getSizeKey = (value: string) => (value.includes('(') ? value.split('(')[0].trim() : value)
 
 /** Fecha estimada de entrega — lógica compartida con el checkout */
 const getDeliveryDate = () => getDeliveryRangeLong()
 
 // ── Data ──
-const SIZE_GUIDE = [
-  { size: 'S',  waist: '60–75 cm',   recom: 'Cintura delgada' },
-  { size: 'M',  waist: '75–90 cm',   recom: 'Talla promedio'  },
-  { size: 'L',  waist: '90–100 cm',  recom: 'Talla grande'    },
-  { size: 'XL', waist: '100–115 cm', recom: 'Extra grande'    },
-]
 
 const FEATURES: { number: string; icon: React.ElementType; title: string; desc: React.ReactNode; image: string }[] = [
   {
@@ -119,7 +113,7 @@ const FAQS = [
   },
   {
     q: '¿Qué talla pido?',
-    a: 'Mide tu cintura por encima del pantalón, a la altura del ombligo. S: 60–75 cm · M: 75–90 cm · L: 90–100 cm · XL: 100–115 cm. Si quedas justo entre dos, pide la mayor.',
+    a: 'Mide tu cintura por encima del pantalón, a la altura del ombligo. ' + SIZE_GUIDE_INLINE + '. Si quedas justo entre dos, pide la mayor.',
   },
   {
     q: '¿Cuánto tarda en llegar y cuánto cuesta el envío?',
@@ -403,7 +397,7 @@ export const DeliveryLandingUI = ({ logic }: DeliveryLandingUIProps) => {
                 </button>
               </div>
 
-              <div className="mt-3 grid grid-cols-4 gap-2">
+              <div className="mt-3 grid grid-cols-5 gap-1.5">
                 {sizeOption.values.map((value: string) => {
                   const available = isOptionValueAvailable(sizeOption.name, value)
                   const active = selected[sizeOption.name] === value

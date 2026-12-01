@@ -13,6 +13,8 @@ import {
 } from "lucide-react"
 import { Link } from "react-router-dom"
 import { cn } from "@/lib/utils"
+import { SIZE_GUIDE, getSizeKey, findSizeRow, SIZE_GUIDE_INLINE } from "@/lib/size-guide"
+import { SizeButtons } from "@/components/pdp/SizeButtons"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { getDeliveryRangeLong, DELIVERY_RANGE_LABEL } from "@/lib/delivery-estimate"
 
@@ -57,20 +59,10 @@ const DLV_REVIEW_5 = rev('1787251752010-muvx1aec14.webp')
 const REVIEW_IMG_5 = `${SUPABASE_PROD}/review-5.webp?width=600&quality=75`
 
 // ── Helpers ──
-const getSizeKey = (value: string) =>
-  value.includes('(') ? value.split('(')[0].trim() : value
-
 /** Fecha estimada de entrega — lógica compartida con el checkout */
 const getDeliveryDate = () => getDeliveryRangeLong()
 
 // ── Data ──
-const SIZE_GUIDE = [
-  { size: 'S',  waist: '60–75 cm',   recom: 'Cintura delgada' },
-  { size: 'M',  waist: '75–90 cm',   recom: 'Talla promedio'  },
-  { size: 'L',  waist: '90–100 cm',  recom: 'Talla grande'    },
-  { size: 'XL', waist: '100–115 cm', recom: 'Extra grande'    },
-]
-
 const FEATURES: { number: string; icon: React.ElementType; title: string; desc: React.ReactNode; image: string }[] = [
   { number: '01', icon: Layers, image: DLV_FEAT_1,
     title: 'Aguanta el turno completo sin que la espalda te pare',
@@ -119,7 +111,7 @@ const FAQS = [
   { q: '¿Estorba con la mochila térmica?', a: 'No. Va sobre la cintura, por debajo de la mochila y de los tirantes. Es de perfil bajo, así que no se encima con la caja ni con el cinturón.' },
   { q: '¿Da calor en jornadas largas?', a: 'Tiene malla perforada transpirable en los laterales, que es la zona donde más se acumula el calor. En clima de ciudad mexicana funciona bien incluso en turnos de 10 a 12 horas.' },
   { q: '¿Sirve igual en scooter que en moto de trabajo?', a: 'Sí. Lo que importa no es la moto, es la postura inclinada y las horas encima. Funciona en scooter, motoneta y motos de trabajo por igual.' },
-  { q: '¿Qué talla pido?', a: 'Mide tu cintura por encima del pantalón, a la altura del ombligo. S: 60–75 cm · M: 75–90 cm · L: 90–100 cm · XL: 100–115 cm. Si quedas justo entre dos, pide la mayor.' },
+  { q: '¿Qué talla pido?', a: 'Mide tu cintura por encima del pantalón, a la altura del ombligo. ' + SIZE_GUIDE_INLINE + '. Si quedas justo entre dos, pide la mayor.' },
   { q: '¿Cuánto tarda en llegar y cuánto cuesta el envío?', a: 'Envío gratis a todo México. Normalmente llega en 4 a 7 días con número de rastreo.' },
   { q: '¿Y si no me funciona?', a: 'Tienes 30 días para probarlo trabajando. Si no te sirve, escríbenos por WhatsApp y te ayudamos con el cambio o la devolución.' },
 ]
@@ -355,7 +347,7 @@ export const DeliveryPDPUI = ({ logic }: DeliveryPDPUIProps) => {
                           {option.name}
                           {logic.selected[option.name] && (
                             <span className="text-brand-steel font-inter font-normal ml-2">
-                              · {SIZE_GUIDE.find(s => s.size === getSizeKey(logic.selected[option.name]))?.waist ?? logic.selected[option.name]}
+                              · {findSizeRow(logic.selected[option.name])?.waist ?? logic.selected[option.name]}
                             </span>
                           )}
                         </p>
@@ -373,24 +365,12 @@ export const DeliveryPDPUI = ({ logic }: DeliveryPDPUIProps) => {
                           ))}
                         </div>
                       )}
-                      <div className="flex flex-wrap gap-2">
-                        {option.values.map((value: string) => {
-                          const sizeKey = getSizeKey(value)
-                          const isSelected = logic.selected[option.name] === value
-                          const isAvailable = logic.isOptionValueAvailable(option.name, value)
-                          const sg = SIZE_GUIDE.find(s => s.size === sizeKey)
-                          return (
-                            <button key={value} disabled={!isAvailable} onClick={() => logic.handleOptionSelect(option.name, value)}
-                              className={cn("flex flex-col items-center min-w-[68px] px-3 py-2.5 rounded-xl border text-sm transition-all font-sora",
-                                isSelected ? "bg-brand-amber text-brand-carbon border-brand-amber font-bold shadow-[0_0_16px_rgba(201,139,46,0.3)]"
-                                : isAvailable ? "bg-brand-graphite border-white/[0.12] text-brand-smoke hover:border-brand-amber/50"
-                                : "opacity-40 cursor-not-allowed bg-brand-graphite border-white/[0.08] text-brand-steel")}>
-                              <span className="font-bold">{sizeKey}</span>
-                              {sg && <span className={cn("text-[10px] font-inter mt-0.5", isSelected ? "text-brand-carbon/70" : "text-brand-steel")}>{sg.waist}</span>}
-                            </button>
-                          )
-                        })}
-                      </div>
+                      <SizeButtons
+                        values={option.values}
+                        selectedValue={logic.selected[option.name]}
+                        isAvailable={(v) => logic.isOptionValueAvailable(option.name, v)}
+                        onSelect={(v) => logic.handleOptionSelect(option.name, v)}
+                      />
                     </div>
                   ))}
                 </div>

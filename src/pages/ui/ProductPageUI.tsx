@@ -10,6 +10,8 @@ import {
 } from "lucide-react"
 import { Link } from "react-router-dom"
 import { cn } from "@/lib/utils"
+import { SIZE_GUIDE, getSizeKey, findSizeRow } from "@/lib/size-guide"
+import { SizeButtons } from "@/components/pdp/SizeButtons"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { getDeliveryRangeLong, DELIVERY_RANGE_LABEL } from "@/lib/delivery-estimate"
 import RodataReviews from "@/components/RodataReviews"
@@ -54,21 +56,10 @@ const REVIEW_COUNT = REVIEW_STATS.total
 const REVIEW_AVG = REVIEW_STATS.average.toFixed(1)
 
 // ── Helpers ──
-/** Extracts the bare size key from a variant value like "S (60-75 cm)" → "S" */
-const getSizeKey = (value: string) =>
-  value.includes('(') ? value.split('(')[0].trim() : value
-
 /** Fecha estimada de entrega — lógica compartida con el checkout */
 const getDeliveryDate = () => getDeliveryRangeLong()
 
 // ── Data ──
-const SIZE_GUIDE = [
-  { size: 'S',  waist: '60–75 cm',   recom: 'Cintura delgada' },
-  { size: 'M',  waist: '75–90 cm',   recom: 'Talla promedio'  },
-  { size: 'L',  waist: '90–100 cm',  recom: 'Talla grande'    },
-  { size: 'XL', waist: '100–115 cm', recom: 'Extra grande'    },
-]
-
 const FEATURES: { number: string; icon: React.ElementType; title: string; desc: React.ReactNode; image: string }[] = [
   { number: '01', icon: Layers, title: 'Termina cada rodada sin el dolor de siempre',
     desc: (
@@ -364,7 +355,7 @@ export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
                           {option.name}
                           {logic.selected[option.name] && (
                             <span className="text-brand-steel font-inter font-normal ml-2">
-                              · {SIZE_GUIDE.find(s => s.size === getSizeKey(logic.selected[option.name]))?.waist ?? logic.selected[option.name]}
+                              · {findSizeRow(logic.selected[option.name])?.waist ?? logic.selected[option.name]}
                             </span>
                           )}
                         </p>
@@ -382,24 +373,13 @@ export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
                           ))}
                         </div>
                       )}
-                      <div className="flex flex-wrap gap-2">
-                        {option.values.map((value: string) => {
-                          const sizeKey = getSizeKey(value)
-                          const isSelected = logic.selected[option.name] === value
-                          const isAvailable = logic.isOptionValueAvailable(option.name, value)
-                          const sg = SIZE_GUIDE.find(s => s.size === sizeKey)
-                          return (
-                            <button key={value} disabled={!isAvailable || logic.purchaseLocked} onClick={() => logic.handleOptionSelect(option.name, value)}
-                              className={cn("flex flex-col items-center min-w-[68px] px-3 py-2.5 rounded-xl border text-sm transition-all font-sora",
-                                isSelected ? "bg-brand-amber text-brand-carbon border-brand-amber font-bold shadow-[0_0_16px_rgba(201,139,46,0.3)]"
-                                : isAvailable ? "bg-brand-graphite border-white/[0.12] text-brand-smoke hover:border-brand-amber/50"
-                                : "opacity-40 cursor-not-allowed bg-brand-graphite border-white/[0.08] text-brand-steel")}>
-                              <span className="font-bold">{sizeKey}</span>
-                              {sg && <span className={cn("text-[10px] font-inter mt-0.5", isSelected ? "text-brand-carbon/70" : "text-brand-steel")}>{sg.waist}</span>}
-                            </button>
-                          )
-                        })}
-                      </div>
+                      <SizeButtons
+                        values={option.values}
+                        selectedValue={logic.selected[option.name]}
+                        isAvailable={(v) => logic.isOptionValueAvailable(option.name, v)}
+                        onSelect={(v) => logic.handleOptionSelect(option.name, v)}
+                        disabled={logic.purchaseLocked}
+                      />
                       <p className="text-brand-steel text-[11px] font-inter leading-relaxed mt-2.5">
                         Mide tu cintura a la altura del ombligo. Si estás entre dos tallas, elige la mayor.{' '}
                         <span className="text-brand-smoke">El primer cambio de talla es gratis.</span>
