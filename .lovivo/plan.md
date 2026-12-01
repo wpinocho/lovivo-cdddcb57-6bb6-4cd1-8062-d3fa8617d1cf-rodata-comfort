@@ -8,7 +8,7 @@
 - **DUPLICADO (lo vende la URL regalo)**: id `00155506-c9ce-4e2c-b299-296b948f3254`, slug `soporte-lumbar-rodata-one-899` (slug viejo, no cambiar), tags `lumbar,rodata,no-listar,buen-fin`.
   $799, compare_at $1,339. Mismas tallas/medidas. Variantes: S `829e3472-…`, M `16bbcf62-…`, L `c7a52514-…`, XL `dd8cee2f-…`, XXL `c0ecb11a-2f55-421d-bc4b-446cf8a08de2`.
   `GiftLanding` usa compare_at del duplicado; si faltara, cae al del producto ORIGINAL.
-- **Tallas más vendidas: L y XL** → PDP preselecciona L. **Reseñas publicadas: 168** (reales). Rating ≈ **4.6**.
+- **Tallas más vendidas: L y XL** (XL = lo más común en México según cliente; XXL nueva, espera que se venda mucho) → PDP preselecciona L. **Reseñas publicadas: 168** (reales). Rating ≈ **4.6**.
 - **Pedidos: "más de 1,000"** (dato del dueño 2026-11-11, usado en advertorial).
 - **Muñequeras RODATA (par)** slug `munequeras-rodata`, precio PROVISIONAL $449 / compare $599. NO en home ni menú.
 - **Producto REGALO**: id `f29e9557-14ac-4101-8c97-7c7b427c5e70`, slug `regalo-munequeras-rodata`, price 0, compare_at 449. Tags `regalo,no-listar`.
@@ -25,6 +25,7 @@
 - Amber: `brand-amber` #C98B2E / `brand-amber-light` #E5A842 — único acento. Sora (headings), Inter (body).
 - **Identidad pública — `src/lib/brand.ts`**. Páginas legales: `PolicyLayout.tsx`.
 - **Guía de tallas = FUENTE ÚNICA `src/lib/size-guide.ts`** (SIZE_GUIDE, getSizeKey, findSizeRow, SIZE_GUIDE_INLINE para FAQs). Botones = `src/components/pdp/SizeButtons.tsx` (todas las tallas en UN renglón). **Las medidas NO salen del Dashboard: si el cliente cambia nombres de variantes, revisar con list-data y editar SOLO size-guide.ts.**
+- **Columna "Tipo" de la guía (cliente 2026-12-01)**: S "Cintura muy delgada" · M "Cintura delgada" · L "Talla promedio" · XL "Complexión robusta" · XXL "Espalda ancha". PROHIBIDO "Extra grande"/"Doble extra grande"/"Talla grande" (suena despectivo).
 - Imágenes Supabase: `render/image/public` + `?width=xxx&quality=75`
 - **Landings/PDP dedicadas**: forkear `ProductPageUI`/`DeliveryPDPUI` + ruta estática antes de `/productos/:slug`.
 - **PDP regalo = MISMA `ProductPageUI` con prop `giftOffer`**. Bloques en `src/components/gift/GiftPDPBlocks.tsx`. NO volver a forkear.
@@ -48,7 +49,7 @@
 ## Active Plan
 
 ### 📏 Tallas corregidas (HECHO 2026-12-01)
-- S 60–75 · M 75–90 · L 90–100 · XL 100–115 · XXL 115–135 cm (2ª corrección del cliente). 5 botones en un renglón en PDP normal, URL regalo y /repartidores; tabla y FAQs salen de size-guide.ts.
+- S 60–75 · M 75–90 · L 90–100 · XL 100–115 · XXL 115–135 cm. Columna "Tipo" reescrita sin "grande/extra grande".
 - Pendiente cliente: ¿L sigue siendo la talla a preseleccionar?
 
 ### 🎁 URL regalo "hasta agotar" (CONSTRUIDO 2026-11-19)
@@ -63,6 +64,7 @@
 ### 🏠 Formulario dirección MX (PLANEADO — esperando OK). PDP Muñequeras / Merchant Center — pendiente cliente.
 
 ## Recent Changes
+- **📏 Columna "Tipo" de guía de tallas: muy delgada / delgada / promedio / complexión robusta / espalda ancha (2026-12-01)**.
 - **📏 Tallas corregidas otra vez según variantes del Dashboard: S 60–75 … XXL 115–135 (2026-12-01)**.
 - **📏 Talla XXL + medidas nuevas: guía central `size-guide.ts`, botones `SizeButtons` en 1 renglón (PDP, regalo, repartidores), FAQs (2026-12-01)**.
 - **🎁 URL regalo reactivada sin fecha: interruptor `GIFT_OFFER_ENABLED`, urgencia "últimas piezas", quitados logo y QR Buen Fin (2026-11-19)**.
@@ -77,7 +79,6 @@
 - **🔁 URL regalo unificada: usa la PDP normal + bloques de regalo; GiftPDPUI borrado (2026-10-26)**.
 - **💰 URL regalo vende duplicado Rodata One + regalo (2026-10-26)**.
 - **💳 Checkout: totales desde el pedido + descuento manual + prellenado (2026-10-12)**.
-- **📐 Fix h1 2 líneas + hueco arriba de título (2026-10-10)**.
 
 ## Image Inventory
 - `SB_PROD` = `https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/product-images/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf`
@@ -94,7 +95,7 @@
 
 ## Known Issues
 - **imagegen sin créditos (2026-11-11)**: Gemini 402 RESOURCE_EXHAUSTED.
-- **`GiftPDPUI.tsx` y `GiftCountdown.tsx` siguen en el repo sin uso** — borrar. `DeliveryLandingUI.tsx` tampoco se usa en rutas.
+- **`GiftPDPUI.tsx` y `GiftCountdown.tsx` siguen en el repo sin uso** (GiftPDPUI aún tiene tabla de tallas vieja con "Extra grande") — borrar. `DeliveryLandingUI.tsx` tampoco se usa en rutas.
 - Checkout links de pago (2026-10-12): sin QA con link real.
 - "4.9 · +800 riders" hardcodeado en `StripePayment.tsx` y barra superior → alinear con `REVIEW_STATS`.
 - Checkout: etiquetas Stripe confusas + sin Colonia. `clients-upsert` 400. "Garantía 30 días" en `StripePayment.tsx`/`DeliveryLandingUI.tsx`. Código `DEDE` 98%. `useURLCartLoader` roto.

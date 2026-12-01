@@ -11,11 +11,11 @@ export interface SizeGuideRow {
 }
 
 export const SIZE_GUIDE: SizeGuideRow[] = [
-  { size: 'S',   range: '60–75',   waist: '60–75 cm',   recom: 'Cintura delgada'    },
-  { size: 'M',   range: '75–90',   waist: '75–90 cm',   recom: 'Talla promedio'     },
-  { size: 'L',   range: '90–100',  waist: '90–100 cm',  recom: 'Talla grande'       },
-  { size: 'XL',  range: '100–115', waist: '100–115 cm', recom: 'Extra grande'       },
-  { size: 'XXL', range: '115–135', waist: '115–135 cm', recom: 'Doble extra grande' },
+  { size: 'S',   range: '60–75',   waist: '60–75 cm',   recom: 'Cintura muy delgada' },
+  { size: 'M',   range: '75–90',   waist: '75–90 cm',   recom: 'Cintura delgada'     },
+  { size: 'L',   range: '90–100',  waist: '90–100 cm',  recom: 'Talla promedio'      },
+  { size: 'XL',  range: '100–115', waist: '100–115 cm', recom: 'Complexión robusta'  },
+  { size: 'XXL', range: '115–135', waist: '115–135 cm', recom: 'Espalda ancha'       },
 ]
 
 /** "S (60-75cm)" / "XXL (115-135 cm)" → "S" / "XXL" */
