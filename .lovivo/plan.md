@@ -45,15 +45,20 @@
 - Tracking: event_id ÚNICO POR OCURRENCIA; stableId SOLO con order_id.
 - **Reseñas: fuente única `src/data/rodataReviews.ts`**. Rating/conteo NUNCA hardcodeados (`REVIEW_STATS`).
 - **Galería PDP: SOLO fotos de catálogo**. **CHECKOUT**: con pedido, totales = valores del pedido (`src/lib/order-totals.ts`).
+- **Confirmación de entrega (2026-12-03)**: `ConfirmDeliveryCard` (aviso rojo celular falso + "¿Tu dirección es correcta?" + form corregir).
+  Endpoint `order-update-contact` vía `src/lib/order-contact.ts` (fetch directo que SIEMPRE lee el cuerpo, porque callEdge pierde el cuerpo de 409/400).
+  Validación celular = `src/lib/phoneQuality.ts`. Flag local `contact_confirmed:<token>`. Se usa en `/gracias` (source thank_you) y `/pedido/confirmar?token=` (source email_link, noindex).
+  En /gracias: si celular falso → tarjeta ARRIBA (posición se fija al cargar); si no → dentro de "Información de Entrega". NO toca checkout/pagos.
 
 ## Active Plan
 
+### 📦 Confirmación datos de entrega (CONSTRUIDO 2026-12-03)
+- Pendiente: QA real con pedido pagado de prueba (5555555555 → guardar → "Sí, es correcta" → recargar). Falta que el email de Lovivo enlace a `/pedido/confirmar?token=<checkout_token>`.
+
 ### 📏 Tallas corregidas (HECHO 2026-12-01)
-- S 60–75 · M 75–90 · L 90–100 · XL 100–115 · XXL 115–135 cm. Columna "Tipo" reescrita sin "grande/extra grande".
 - Pendiente cliente: ¿L sigue siendo la talla a preseleccionar?
 
 ### 🎁 URL regalo "hasta agotar" (CONSTRUIDO 2026-11-19)
-- URL `/productos/soporte-lumbar-rodata-one-regalo` ACTIVA sin fecha. $799 tachado $1,339 + muñequeras gratis.
 - **Cuando el cliente avise que se acabaron → `GIFT_OFFER_ENABLED = false`**.
 
 ### 📰 Advertorial v2 + variantes por anuncio (CONSTRUIDO 2026-11-11)
@@ -64,6 +69,7 @@
 ### 🏠 Formulario dirección MX (PLANEADO — esperando OK). PDP Muñequeras / Merchant Center — pendiente cliente.
 
 ## Recent Changes
+- **📦 Confirmación de datos de entrega en /gracias + nueva página /pedido/confirmar (2026-12-03)**.
 - **📏 Columna "Tipo" de guía de tallas: muy delgada / delgada / promedio / complexión robusta / espalda ancha (2026-12-01)**.
 - **📏 Tallas corregidas otra vez según variantes del Dashboard: S 60–75 … XXL 115–135 (2026-12-01)**.
 - **📏 Talla XXL + medidas nuevas: guía central `size-guide.ts`, botones `SizeButtons` en 1 renglón (PDP, regalo, repartidores), FAQs (2026-12-01)**.
@@ -78,7 +84,6 @@
 - **📰 Advertorial `/lectura/espalda-baja-moto` con variantes ?v=, 3 CTAs + barra fija (2026-11-11)**.
 - **🔁 URL regalo unificada: usa la PDP normal + bloques de regalo; GiftPDPUI borrado (2026-10-26)**.
 - **💰 URL regalo vende duplicado Rodata One + regalo (2026-10-26)**.
-- **💳 Checkout: totales desde el pedido + descuento manual + prellenado (2026-10-12)**.
 
 ## Image Inventory
 - `SB_PROD` = `https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/product-images/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf`
@@ -94,13 +99,15 @@
 - Repartidor real: `SB_MSG/1787249204164-*`, `1787251752010-*`. DEPRECADAS `SB_PROD/dlv-*.webp`.
 
 ## Known Issues
+- **Confirmación de entrega (2026-12-03)**: sin QA con pedido pagado real todavía. /gracias lee el pedido de localStorage (`completed_order`); no vuelve a pedir order-get, así que `contact_confirmed_at` del servidor solo llega por el flag local.
 - **imagegen sin créditos (2026-11-11)**: Gemini 402 RESOURCE_EXHAUSTED.
-- **`GiftPDPUI.tsx` y `GiftCountdown.tsx` siguen en el repo sin uso** (GiftPDPUI aún tiene tabla de tallas vieja con "Extra grande") — borrar. `DeliveryLandingUI.tsx` tampoco se usa en rutas.
+- **`GiftPDPUI.tsx` y `GiftCountdown.tsx` siguen en el repo sin uso** — borrar. `DeliveryLandingUI.tsx` tampoco se usa en rutas.
 - Checkout links de pago (2026-10-12): sin QA con link real.
 - "4.9 · +800 riders" hardcodeado en `StripePayment.tsx` y barra superior → alinear con `REVIEW_STATS`.
 - Checkout: etiquetas Stripe confusas + sin Colonia. `clients-upsert` 400. "Garantía 30 días" en `StripePayment.tsx`/`DeliveryLandingUI.tsx`. Código `DEDE` 98%. `useURLCartLoader` roto.
 
 ## Pending / Future Sessions
+- **[ALTA]** QA confirmación de entrega con pedido pagado de prueba (celular 5555555555) en /gracias y /pedido/confirmar.
 - **[ALTA]** Apagar URL regalo (`GIFT_OFFER_ENABLED=false`) cuando se acaben las muñequeras.
 - **[ALTA]** QA compra de prueba URL regalo ($799 + regalo $0) y talla XXL.
 - **[ALTA]** Advertorial: QA móvil de las 14 variantes + embudo PostHog por variante.

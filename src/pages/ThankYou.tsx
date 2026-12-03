@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -8,6 +8,9 @@ import { CheckCircle, Package, Mail, ArrowLeft, ShoppingBag, Truck } from 'lucid
 import { formatMoney } from '@/lib/money'
 import { useToast } from '@/hooks/use-toast'
 import { EcommerceTemplate } from '@/templates/EcommerceTemplate'
+import { ConfirmDeliveryCard } from '@/components/ConfirmDeliveryCard'
+import { isFakeOrMissingPhone } from '@/lib/phoneQuality'
+import type { ContactOrderPatch } from '@/lib/order-contact'
 
 interface OrderDetails {
   id: string
@@ -22,12 +25,39 @@ interface OrderDetails {
   pickup_location?: any
   order_items: any[]
   created_at: string
+  contact_phone?: string
+  contact_confirmed_at?: string | null
+}
+
+/** Guarda el pedido para que un refresh de /gracias siga mostrando los datos actualizados. */
+const persist = (next: OrderDetails) => {
+  try {
+    localStorage.setItem('completed_order', JSON.stringify(next))
+  } catch (error) {
+    console.error('Error saving order:', error)
+  }
 }
 
 const ThankYou = () => {
   const { orderId } = useParams()
   const [order, setOrder] = useState<OrderDetails | null>(null)
   const [loading, setLoading] = useState(true)
+  // La posición de la tarjeta se decide una sola vez, para que no brinque al guardar el celular.
+  const cardOnTopRef = useRef<boolean | null>(null)
+
+  const handleContactSaved = (patch: ContactOrderPatch) => {
+    setOrder((prev) => {
+      if (!prev) return prev
+      const next: OrderDetails = {
+        ...prev,
+        ...(patch.contact_phone ? { contact_phone: patch.contact_phone } : {}),
+        ...(patch.shipping_address ? { shipping_address: patch.shipping_address } : {}),
+        ...(patch.contact_confirmed_at ? { contact_confirmed_at: patch.contact_confirmed_at } : {}),
+      }
+      persist(next)
+      return next
+    })
+  }
 
   useEffect(() => {
     if (!orderId) {
@@ -111,6 +141,20 @@ const ThankYou = () => {
     )
   }
 
+  const contactPhone = order.contact_phone || order.shipping_address?.phone
+  if (cardOnTopRef.current === null) cardOnTopRef.current = isFakeOrMissingPhone(contactPhone)
+  const phoneProblem = cardOnTopRef.current
+  const confirmCard = order.checkout_token && order.delivery_method !== 'pickup' ? (
+    <ConfirmDeliveryCard
+      checkoutToken={order.checkout_token}
+      shippingAddress={order.shipping_address}
+      phone={contactPhone}
+      confirmedAt={order.contact_confirmed_at}
+      source="thank_you"
+      onSaved={handleContactSaved}
+    />
+  ) : null
+
   return (
     <EcommerceTemplate pageTitle="Confirmación de Pedido" showCart={true}>
       <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -129,6 +173,8 @@ const ThankYou = () => {
             Pedido #{order.order_number}
           </Badge>
         </div>
+
+        {phoneProblem && confirmCard && <div className="mb-6">{confirmCard}</div>}
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Order Information */}
@@ -195,7 +241,10 @@ const ThankYou = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {order.shipping_address && (order.shipping_address.line1 || order.shipping_address.address1) ? (
+              {confirmCard && (phoneProblem ? (
+                <p className="text-sm text-muted-foreground">Revisa y confirma tus datos de entrega arriba.</p>
+              ) : confirmCard)}
+              {!confirmCard && order.shipping_address && (order.shipping_address.line1 || order.shipping_address.address1) ? (
                 <div>
                   <h4 className="font-medium mb-2">Dirección de Envío:</h4>
                   <div className="text-sm text-muted-foreground space-y-1">
@@ -209,7 +258,7 @@ const ThankYou = () => {
                     {order.shipping_address.phone && <p>Tel: {order.shipping_address.phone}</p>}
                   </div>
                 </div>
-              ) : (order.delivery_method === 'pickup' || order.pickup_location) ? (
+              ) : confirmCard ? null : (order.delivery_method === 'pickup' || order.pickup_location) ? (
                 <div>
                   <h4 className="font-medium mb-2">Método de Entrega:</h4>
                   <p className="text-sm text-muted-foreground">Recoger en Tienda</p>

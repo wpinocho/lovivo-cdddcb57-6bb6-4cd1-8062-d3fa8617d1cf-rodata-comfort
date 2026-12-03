@@ -23,6 +23,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Checkout = lazy(() => import('./pages/Checkout'));
 const ThankYou = lazy(() => import('./pages/ThankYou'));
+const ConfirmDelivery = lazy(() => import('./pages/ConfirmDelivery'));
 const Cart = lazy(() => import('./pages/Cart'));
 const MyOrders = lazy(() => import('./pages/MyOrders'));
 const Bundle = lazy(() => import('./pages/Bundle'));
@@ -92,6 +93,7 @@ const App = () => (
                         <Route path="/pagar" element={<Checkout />} />
                         <Route path="/gracias" element={<ThankYou />} />
                         <Route path="/gracias/:orderId" element={<ThankYou />} />
+                        <Route path="/pedido/confirmar" element={<ConfirmDelivery />} />
                         <Route path="/mis-pedidos" element={<MyOrders />} />
                         <Route path="/mis-suscripciones" element={<MySubscriptions />} />
                         <Route path="/blog" element={<Blog />} />
