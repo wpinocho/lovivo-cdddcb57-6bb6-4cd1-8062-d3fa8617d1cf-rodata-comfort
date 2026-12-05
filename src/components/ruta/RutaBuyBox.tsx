@@ -11,7 +11,7 @@ import { whatsappUrl } from "@/lib/brand"
 import type { Product } from "@/lib/supabase"
 import {
   RUTA_HERO, RUTA_BIKE_TYPES, RUTA_BRANDS, RUTA_OFFER, RUTA_BULLETS, RUTA_PAYMENTS, RUTA_INFO,
-  RUTA_SPECS, RUTA_ONLY_HERE, RUTA_IMAGES, RUTA_MINI_REVIEWS,
+  RUTA_SPECS, RUTA_ONLY_HERE, RUTA_IMAGES, RUTA_MINI_REVIEWS, RUTA_PHOTO_REVIEWS,
 } from "@/data/rodataRuta"
 import { RutaCTA, SlotImage } from "./RutaUI"
 
@@ -158,6 +158,23 @@ export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, 
           {RUTA_PAYMENTS.map(p => <span key={p} className="text-[10px] font-inter text-brand-smoke border border-white/[0.1] rounded px-2 py-0.5">{p}</span>)}
         </div>
       </div>
+
+      {/* Fotos reales de clientes (igual que Rodata One; "Ver todas" porque aún son pocas) */}
+      {RUTA_PHOTO_REVIEWS.length > 0 && (
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <p className="text-brand-smoke text-sm font-sora font-semibold">Fotos reales de clientes</p>
+            <a href="#opiniones" className="text-brand-amber text-xs font-inter underline underline-offset-2">Ver todas</a>
+          </div>
+          <div className="flex gap-2 overflow-x-auto snap-x -mx-4 px-4 sm:mx-0 sm:px-0" style={{ scrollbarWidth: 'none' }}>
+            {RUTA_PHOTO_REVIEWS.map(r => (
+              <a key={r.name} href="#opiniones" className="flex-shrink-0 w-[38%] sm:w-[24%] aspect-square rounded-xl overflow-hidden bg-brand-graphite snap-start">
+                <img src={r.photo} alt={`Foto real de ${r.name} con su Rodata Ruta`} className="w-full h-full object-cover" loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Trust */}
       <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/[0.08]">

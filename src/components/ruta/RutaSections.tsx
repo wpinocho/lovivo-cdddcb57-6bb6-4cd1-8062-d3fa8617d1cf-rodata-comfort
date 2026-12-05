@@ -2,9 +2,10 @@
 import { Check, X, Wrench } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { cn } from "@/lib/utils"
+import RodataReviews from "@/components/RodataReviews"
 import {
   RUTA_IMAGES, RUTA_ENGINEERING, RUTA_STORIES, RUTA_COMPARISON, RUTA_COMPAT, RUTA_INSTALL, RUTA_RETURN,
-  RUTA_REVIEWS, RUTA_REVIEW_STATS, RUTA_HEIGHT, RUTA_HEIGHT_REVIEW, RUTA_FAQ,
+  RUTA_PHOTO_REVIEWS, RUTA_TEXT_REVIEWS, RUTA_HEIGHT, RUTA_HEIGHT_REVIEW, RUTA_FAQ,
 } from "@/data/rodataRuta"
 import { Eyebrow, SectionTitle, RutaCTA, SlotImage, RutaStars } from "./RutaUI"
 
@@ -65,8 +66,13 @@ export const RutaSections = ({ onBuy, disabled }: Props) => {
         </section>
       )}
 
+      {/* 2b. Opiniones (mismo componente que Rodata One) — justo antes de la comparativa */}
+      {RUTA_PHOTO_REVIEWS.length + RUTA_TEXT_REVIEWS.length > 0 && (
+        <RodataReviews photoReviews={RUTA_PHOTO_REVIEWS} textReviews={RUTA_TEXT_REVIEWS} productName="Rodata Ruta" className="lg:py-20" />
+      )}
+
       {/* 3. Comparativa */}
-      <section className={cn(DARK, "py-16 lg:py-20")}>
+      <section className={cn(DARK, "py-16 lg:py-20 border-t border-white/[0.06]")}>
         <Wrap className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <Eyebrow>{RUTA_COMPARISON.eyebrow}</Eyebrow>
@@ -141,31 +147,6 @@ export const RutaSections = ({ onBuy, disabled }: Props) => {
           </div>
         </Wrap>
       </section>
-
-      {/* 7. Opiniones (solo reales) */}
-      {RUTA_REVIEWS.length > 0 && (
-        <section id="opiniones" className={cn(DARK, "py-16 lg:py-20")}>
-          <Wrap>
-            <SectionTitle center className="mb-2">Opiniones de clientes</SectionTitle>
-            <div className="flex items-center justify-center gap-2 mb-8">
-              <RutaStars size={16} />
-              <span className="text-brand-smoke text-sm font-inter">{RUTA_REVIEW_STATS.rating}/5 · {RUTA_REVIEW_STATS.count} opiniones</span>
-            </div>
-            <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-              {RUTA_REVIEWS.map(r => (
-                <div key={r.name + r.date} className="break-inside-avoid rounded-2xl bg-brand-graphite border border-white/[0.07] overflow-hidden">
-                  {r.photo && <img src={r.photo} alt={`Foto de ${r.name}`} className="w-full object-cover" loading="lazy" />}
-                  <div className="p-4">
-                    <div className="flex items-center justify-between mb-2"><RutaStars count={r.stars} size={13} /><span className="text-brand-steel text-[11px] font-inter">{r.date}</span></div>
-                    <p className="text-brand-smoke text-sm font-inter leading-relaxed">{r.text}</p>
-                    <p className="text-brand-offwhite text-xs font-sora font-semibold mt-2">{r.name} <span className="text-brand-amber font-inter font-normal">· Verificado</span></p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Wrap>
-        </section>
-      )}
 
       {/* 8. Altura del asiento */}
       <section className={cn(DARK, "py-16 lg:py-20")}>

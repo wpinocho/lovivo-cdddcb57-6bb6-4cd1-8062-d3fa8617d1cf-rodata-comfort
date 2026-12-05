@@ -1,7 +1,8 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
+import { cn } from "@/lib/utils"
 import { Star, Check, ChevronDown, ChevronRight } from "lucide-react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
-import { PHOTO_REVIEWS, TEXT_REVIEWS, ALL_REVIEWS, REVIEW_STATS, formatReviewDate, type RodataReview } from "@/data/rodataReviews"
+import { PHOTO_REVIEWS, TEXT_REVIEWS, computeReviewStats, formatReviewDate, type RodataReview, type ReviewStats } from "@/data/rodataReviews"
 
 const INITIAL_TEXT_REVIEWS = 5
 const LOAD_MORE_STEP = 10
@@ -37,7 +38,7 @@ const ReviewerLine = ({ review }: { review: RodataReview }) => (
 )
 
 /** Tarjeta de reseña (texto + foto opcional) usada en la lista y en el modal */
-const ReviewCard = ({ review }: { review: RodataReview }) => (
+const ReviewCard = ({ review, productName }: { review: RodataReview; productName: string }) => (
   <article className="bg-brand-graphite border border-white/[0.07] rounded-2xl p-5 flex flex-col gap-3">
     <div className="flex items-start justify-between gap-3">
       <ReviewerLine review={review} />
@@ -47,7 +48,7 @@ const ReviewCard = ({ review }: { review: RodataReview }) => (
     {review.photo && (
       <img
         src={review.photo}
-        alt={`Foto real de ${review.name} con su RODATA`}
+        alt={`Foto real de ${review.name} con su ${productName}`}
         className="w-24 h-24 rounded-xl object-cover"
         style={review.photoPos ? { objectPosition: review.photoPos } : undefined}
         loading="lazy"
@@ -57,8 +58,8 @@ const ReviewCard = ({ review }: { review: RodataReview }) => (
 )
 
 /** Modal con solo las reseñas de N estrellas */
-const StarFilterModal = ({ stars, onClose }: { stars: number | null; onClose: () => void }) => {
-  const filtered = stars ? ALL_REVIEWS.filter(r => r.stars === stars) : []
+const StarFilterModal = ({ stars, onClose, reviews, total, productName }: { stars: number | null; onClose: () => void; reviews: RodataReview[]; total: number; productName: string }) => {
+  const filtered = stars ? reviews.filter(r => r.stars === stars) : []
 
   return (
     <Dialog open={stars !== null} onOpenChange={open => !open && onClose()}>
@@ -69,12 +70,12 @@ const StarFilterModal = ({ stars, onClose }: { stars: number | null; onClose: ()
             <Star size={16} className="text-brand-amber fill-brand-amber" aria-hidden />
           </DialogTitle>
           <DialogDescription className="text-brand-steel text-xs font-inter">
-            {filtered.length} {filtered.length === 1 ? "opinión" : "opiniones"} de {REVIEW_STATS.total}
+            {filtered.length} {filtered.length === 1 ? "opinión" : "opiniones"} de {total}
           </DialogDescription>
         </DialogHeader>
         <div className="overflow-y-auto p-4 space-y-3">
           {filtered.map((review, i) => (
-            <ReviewCard key={`${review.name}-${review.date ?? i}`} review={review} />
+            <ReviewCard key={`${review.name}-${review.date ?? i}`} review={review} productName={productName} />
           ))}
         </div>
       </DialogContent>
@@ -83,8 +84,8 @@ const StarFilterModal = ({ stars, onClose }: { stars: number | null; onClose: ()
 }
 
 /** Resumen tipo "4.3 ★ · barras por estrella" — calculado de las reseñas publicadas. Cada fila abre el modal filtrado. */
-const ReviewSummary = ({ onSelectStars }: { onSelectStars: (stars: number) => void }) => {
-  const { average, total, distribution } = REVIEW_STATS
+const ReviewSummary = ({ onSelectStars, stats }: { onSelectStars: (stars: number) => void; stats: ReviewStats }) => {
+  const { average, total, distribution } = stats
   const max = Math.max(...distribution.map(d => d.count), 1)
 
   return (
@@ -123,22 +124,39 @@ const ReviewSummary = ({ onSelectStars }: { onSelectStars: (stars: number) => vo
   )
 }
 
-const RodataReviews = () => {
+interface RodataReviewsProps {
+  /** Reseñas con foto (carrusel). Por defecto: Rodata One. */
+  photoReviews?: RodataReview[]
+  /** Reseñas de texto (lista paginada). Por defecto: Rodata One. */
+  textReviews?: RodataReview[]
+  /** Nombre para el alt de las fotos */
+  productName?: string
+  className?: string
+}
+
+const RodataReviews = ({
+  photoReviews = PHOTO_REVIEWS,
+  textReviews = TEXT_REVIEWS,
+  productName = "RODATA",
+  className,
+}: RodataReviewsProps = {}) => {
   const [visibleCount, setVisibleCount] = useState(INITIAL_TEXT_REVIEWS)
   const [starFilter, setStarFilter] = useState<number | null>(null)
-  const visibleText = TEXT_REVIEWS.slice(0, visibleCount)
-  const remaining = TEXT_REVIEWS.length - visibleCount
+  const allReviews = useMemo(() => [...photoReviews, ...textReviews], [photoReviews, textReviews])
+  const stats = useMemo(() => computeReviewStats(allReviews), [allReviews])
+  const visibleText = textReviews.slice(0, visibleCount)
+  const remaining = textReviews.length - visibleCount
   const nextBatch = Math.min(LOAD_MORE_STEP, remaining)
 
   return (
-    <section id="opiniones" className="bg-brand-carbon py-16 lg:py-28 scroll-mt-20">
+    <section id="opiniones" className={cn("bg-brand-carbon py-16 lg:py-28 scroll-mt-20", className)}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-end mb-10">
           <div>
             <span className="text-brand-amber text-xs font-sora font-semibold uppercase tracking-[0.18em] mb-2 block">Reseñas de clientes</span>
             <h2 className="font-sora font-bold text-brand-offwhite text-3xl sm:text-4xl">Lo que dicen los riders</h2>
           </div>
-          <ReviewSummary onSelectStars={setStarFilter} />
+          <ReviewSummary onSelectStars={setStarFilter} stats={stats} />
         </div>
 
         {/* Reseñas con foto real — carrusel en móvil, grid en desktop */}
@@ -146,7 +164,7 @@ const RodataReviews = () => {
           className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2"
           style={{ scrollbarWidth: "none" }}
         >
-          {PHOTO_REVIEWS.map(review => (
+          {photoReviews.map(review => (
             <article
               key={review.name}
               className="flex-shrink-0 w-[82%] sm:w-[60%] md:w-[31%] snap-start bg-brand-graphite border border-white/[0.07] rounded-2xl overflow-hidden flex flex-col"
@@ -154,7 +172,7 @@ const RodataReviews = () => {
               <div className="relative aspect-square overflow-hidden bg-brand-carbon">
                 <img
                   src={review.photo}
-                  alt={`Foto real de ${review.name} con su RODATA`}
+                  alt={`Foto real de ${review.name} con su ${productName}`}
                   className="w-full h-full object-cover"
                   style={review.photoPos ? { objectPosition: review.photoPos } : undefined}
                   loading="lazy"
@@ -176,7 +194,7 @@ const RodataReviews = () => {
         {/* Reseñas de texto — 5 iniciales, luego de 10 en 10 */}
         <div className="grid md:grid-cols-2 gap-4 mt-6" aria-live="polite">
           {visibleText.map((review, i) => (
-            <ReviewCard key={`${review.name}-${review.date ?? i}`} review={review} />
+            <ReviewCard key={`${review.name}-${review.date ?? i}`} review={review} productName={productName} />
           ))}
         </div>
 
@@ -191,13 +209,13 @@ const RodataReviews = () => {
               <ChevronDown size={16} aria-hidden />
             </button>
             <p className="text-brand-steel text-xs font-inter">
-              Mostrando {visibleCount + PHOTO_REVIEWS.length} de {REVIEW_STATS.total}
+              Mostrando {visibleCount + photoReviews.length} de {stats.total}
             </p>
           </div>
         )}
       </div>
 
-      <StarFilterModal stars={starFilter} onClose={() => setStarFilter(null)} />
+      <StarFilterModal stars={starFilter} onClose={() => setStarFilter(null)} reviews={allReviews} total={stats.total} productName={productName} />
     </section>
   )
 }

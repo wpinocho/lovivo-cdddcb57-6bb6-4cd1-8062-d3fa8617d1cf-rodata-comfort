@@ -253,15 +253,25 @@ export const TEXT_REVIEWS: RodataReview[] = [
 // ── Estadísticas derivadas (NUNCA hardcodear rating/conteo: se calculan de las reseñas publicadas) ──
 export const ALL_REVIEWS: RodataReview[] = [...PHOTO_REVIEWS, ...TEXT_REVIEWS]
 
-const total = ALL_REVIEWS.length
-const sum = ALL_REVIEWS.reduce((acc, r) => acc + r.stars, 0)
-
-export const REVIEW_STATS = {
-  total,
-  average: total ? Math.round((sum / total) * 10) / 10 : 0,
+export interface ReviewStats {
+  total: number
+  average: number
   /** Conteo por estrellas, de 5 a 1 */
-  distribution: [5, 4, 3, 2, 1].map(stars => ({
-    stars,
-    count: ALL_REVIEWS.filter(r => r.stars === stars).length,
-  })),
+  distribution: { stars: number; count: number }[]
 }
+
+/** Rating, conteo y distribución calculados de una lista de reseñas (se usa también en Rodata Ruta). */
+export const computeReviewStats = (reviews: RodataReview[]): ReviewStats => {
+  const total = reviews.length
+  const sum = reviews.reduce((acc, r) => acc + r.stars, 0)
+  return {
+    total,
+    average: total ? Math.round((sum / total) * 10) / 10 : 0,
+    distribution: [5, 4, 3, 2, 1].map(stars => ({
+      stars,
+      count: reviews.filter(r => r.stars === stars).length,
+    })),
+  }
+}
+
+export const REVIEW_STATS = computeReviewStats(ALL_REVIEWS)
