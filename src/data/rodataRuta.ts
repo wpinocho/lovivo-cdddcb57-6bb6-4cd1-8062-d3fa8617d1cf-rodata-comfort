@@ -10,19 +10,20 @@ export const RUTA_PASSENGER_SLUG = 'rodata-ruta-pasajero'
 export const RUTA_CTA = 'MI TRASERO DICE GRACIAS'
 
 /** Fotos de secciones (las sube el cliente). La galería superior sale del producto en Dashboard. */
+const SB_MSG_IMG = 'https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/message-images/0f3c776b-9309-4486-bd63-fd732b7d8db1'
+const img = (file: string, width = 900) => `${SB_MSG_IMG}/${file}?width=${width}&quality=75`
+
 export const RUTA_IMAGES = {
   offerMain: '',        // miniatura caja de oferta: cojín piloto
   offerCover: '',       // miniatura funda protectora
   offerPassenger: '',   // miniatura cojín pasajero
-  engCells: '',         // celdas independientes
-  engChannel: '',       // canal central
-  engVent: '',          // núcleo ventilado
-  comparison: '',       // sin cojín / con cojín
-  compat: '',           // cojín sobre asiento de serie
-  heightFeet: '',       // rider con pies en el suelo
-  heightCut: '',        // corte: +0.6 cm
-  forYou: '',           // touring cargada, carretera
-  notForYou: '',        // moto en semáforo, ciudad
+  engCells: img('1796498482117-7csh3tziwrl.webp', 700),   // celdas independientes (mano presionando)
+  engChannel: img('1796498482117-wxth08wkuo.webp', 700),  // canal central (pelvis + mapa de presión)
+  engVent: img('1796498482117-1syc6b11u6w.webp', 700),    // núcleo ventilado (flujo de aire)
+  comparison: img('1796498482117-xyjqsg0yjw.webp'),       // "La diferencia" sin / con
+  compat: img('1796498482117-za0rw8em33.webp'),           // rider en carretera con el cojín
+  returns: img('1796498482117-bgevb64ovbl.webp'),         // sello 30 días
+  height: img('1796498482117-mafshs8re7.webp'),           // "Tu asiento no sube" 2.5 → 0.6 cm
 }
 
 export const RUTA_HERO = {

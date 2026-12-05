@@ -147,10 +147,10 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
                       </div>
                     ))}
                   </div>
-                  <div className="hidden md:flex gap-2 overflow-x-auto pb-1">
+                  <div className="hidden md:grid grid-cols-6 lg:grid-cols-7 gap-2">
                     {images.map((img, i) => (
                       <button key={i} onClick={() => setSelectedIdx(i)} aria-label={`Ver imagen ${i + 1}`}
-                        className={cn("flex-shrink-0 w-[70px] h-[70px] rounded-xl overflow-hidden border-2 transition-all", selectedIdx === i ? "border-brand-amber" : "border-white/10 hover:border-white/30")}>
+                        className={cn("aspect-square w-full rounded-xl overflow-hidden border-2 transition-all", selectedIdx === i ? "border-brand-amber" : "border-white/10 hover:border-white/30")}>
                         <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
                       </button>
                     ))}
