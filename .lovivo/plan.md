@@ -22,9 +22,10 @@
 - Amber: `brand-amber` #C98B2E / `brand-amber-light` #E5A842 — único acento. Sora (headings), Inter (body).
 - **Identidad pública — `src/lib/brand.ts`**. Páginas legales: `PolicyLayout.tsx`.
 - **Guía de tallas = FUENTE ÚNICA `src/lib/size-guide.ts`**. Columna "Tipo": S "Cintura muy delgada" · M "Cintura delgada" · L "Talla promedio" · XL "Complexión robusta" · XXL "Espalda ancha".
-- Imágenes Supabase: `render/image/public` + `?width=xxx&quality=75`
+- Imágenes Supabase: `render/image/public` + `?width=xxx&resize=contain&quality=75`. **⚠️ SIN `resize=contain` (solo width) Supabase RECORTA la imagen a lo ancho y conserva la altura original** (ej. 1254×1254 → 900×1254 cortada). Verificado 2026-12-05.
+- **Cliente prefiere espacios de imagen 1:1 y sus fotos COMPLETAS (no recortar a 4:5)** — 2026-12-05.
 - **Landings/PDP dedicadas**: ruta estática antes de `/productos/:slug` + `HeadlessProduct`.
-- **PDP Rodata Ruta**: `src/pages/RodataRuta.tsx` → `src/pages/ui/RodataRutaPDPUI.tsx` (hero + galería desde Dashboard; miniaturas desktop en GRID 6/7 cols sin scroll) · `src/components/ruta/RutaBuyBox.tsx` · `RutaSections.tsx` (ingeniería, historias, comparativa, compatible, instalación, 30 días [con foto], opiniones, altura [1 foto], FAQ — **"Para quién" QUITADA por cliente 2026-12-05**, copy aún en `RUTA_FOR_WHO`) · `RutaUI.tsx`. **TODO el copy + fotos + reseñas en `src/data/rodataRuta.ts`** (`RUTA_IMAGES` usa helper `img(file, width)` sobre message-images). Arrays de reseñas vacíos = secciones ocultas.
+- **PDP Rodata Ruta**: `src/pages/RodataRuta.tsx` → `src/pages/ui/RodataRutaPDPUI.tsx` (hero + galería desde Dashboard; miniaturas desktop en GRID 6/7 cols sin scroll) · `src/components/ruta/RutaBuyBox.tsx` · `RutaSections.tsx` (ingeniería, historias, comparativa, compatible, instalación, 30 días [con foto], opiniones, altura [1 foto], FAQ — **"Para quién" QUITADA por cliente 2026-12-05**, copy aún en `RUTA_FOR_WHO`) · `RutaUI.tsx`. **TODO el copy + fotos + reseñas en `src/data/rodataRuta.ts`** (`RUTA_IMAGES` usa helper `img(file, width)` sobre message-images). Arrays de reseñas vacíos = secciones ocultas. Recuadros de secciones: `aspect-square`.
   Compra: sin pasajero → `handleBuyNow`; con pasajero → ambos al carrito (drawer).
 - **PDP regalo = MISMA `ProductPageUI` con prop `giftOffer`**. Interruptor `GIFT_OFFER_ENABLED` en `src/lib/gift-offer.ts`.
 - **Advertorial** `/lectura/espalda-baja-moto`: standalone, `?v=125…138`. Contenido `src/data/advertorialEspalda.ts`.
@@ -39,9 +40,10 @@
 
 ## Active Plan
 
-### 🪑 Rodata Ruta — PDP CONSTRUIDA 2026-12-05, fotos de secciones CARGADAS 2026-12-05
+### 🪑 Rodata Ruta — PDP CONSTRUIDA 2026-12-05, fotos de secciones CARGADAS y SIN RECORTE 2026-12-05
 - URL: `/productos/rodata-ruta`. Galería superior ya tiene fotos (Dashboard).
-- **Siguiente**: miniaturas de la caja de oferta (`offerMain`, `offerCover`, `offerPassenger` — hoy usan foto del producto o "Foto pendiente"); reseñas reales → `RUTA_MINI_REVIEWS`, `RUTA_STORIES`, `RUTA_REVIEWS`, `RUTA_HEIGHT_REVIEW`.
+- Si el cliente aún ve fotos cortadas tras el fix `resize=contain` → él las rehace en 4:5.
+- **Siguiente**: miniaturas de la caja de oferta (`offerMain`, `offerCover`, `offerPassenger`); reseñas reales → `RUTA_MINI_REVIEWS`, `RUTA_STORIES`, `RUTA_REVIEWS`, `RUTA_HEIGHT_REVIEW`.
 - Luego: QA móvil, compra de prueba con y sin pasajero, decidir si quitar `no-listar`.
 
 ### 📦 Confirmación datos de entrega (CONSTRUIDO 2026-12-03) — Pendiente QA real + enlace en email Lovivo.
@@ -50,6 +52,7 @@
 ### 📱 Mejora PDP móvil — Pasos 3–5 pendientes. 🏠 Formulario dirección MX (PLANEADO).
 
 ## Recent Changes
+- **🪑 Ruta: fix fotos cortadas — `resize=contain` en helper `img()` de `rodataRuta.ts` y galería de `RodataRutaPDPUI.tsx` (2026-12-05)**.
 - **🪑 Ruta: 7 fotos reales en secciones (ingeniería ×3, comparativa, compatible, 30 días, altura), quitada "Para quién", miniaturas desktop en grid sin scroll lateral (2026-12-05)**.
 - **🪑 Rodata Ruta: productos creados ($899/$1,499 + pasajero $599) y PDP completa `/productos/rodata-ruta` clon de SelleZen (2026-12-05)**.
 - **🪑 Análisis completo PDP SelleZen + plan Rodata Ruta (2026-12-05)**.
@@ -64,12 +67,11 @@
 - **📰 Advertorial: bloque 5 foto coche-vs-moto (2026-11-11)**.
 - **📰 Advertorial: variantes `?v=125…138` (2026-11-11)**.
 - **📰 Advertorial v2 (2026-11-11)**.
-- **📰 Advertorial `/lectura/espalda-baja-moto` (2026-11-11)**.
 
 ## Image Inventory
 - `SB_PROD` = `https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/product-images/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf`
 - `SB_MSG` = `.../render/image/public/message-images/0f3c776b-9309-4486-bd63-fd732b7d8db1`
-- **Rodata Ruta secciones** `SB_MSG/1796498482117-`: `7csh3tziwrl` engCells (mano, vertical) · `wxth08wkuo` engChannel (pelvis+presión) · `1syc6b11u6w` engVent (flujo aire) · `xyjqsg0yjw` comparison ("La diferencia") · `za0rw8em33` compat (rider carretera, moto custom) · `bgevb64ovbl` returns (sello "Garantía de prueba 30 días") · `mafshs8re7` height ("Tu asiento no sube" 2.5→0.6). Pendientes: offerMain/offerCover/offerPassenger.
+- **Rodata Ruta secciones** `SB_MSG/1796498482117-` (todas 1:1 salvo engCells vertical 1152×2048): `7csh3tziwrl` engCells (mano) · `wxth08wkuo` engChannel (pelvis+presión) · `1syc6b11u6w` engVent (flujo aire) · `xyjqsg0yjw` comparison ("La diferencia") · `za0rw8em33` compat (rider carretera, moto custom) · `bgevb64ovbl` returns (sello "Garantía de prueba 30 días") · `mafshs8re7` height ("Tu asiento no sube" 2.5→0.6). Pendientes: offerMain/offerCover/offerPassenger.
 - **Anuncios advertorial CR-MX (1:1)** `SB_MSG/`: 125 `1794420461297-6t16v1adhd6` · 126 `1794420461298-pa4gy6tk98` · 127 `…-gozxkcg96dj` · 128 `…-qk0u2y7eswn` (default) · 129 `…-45v9h42v3jd` · 130 `…-b5u75g7jkme` · 131 `…-9xzxueaao8t` · 132 `…-lwezis2obqk` · 133 `…-21cj3hu2vgf` · 134 `…-q3xeo7zz6t`.
 - **UGC REALES** `SB_MSG/1791657732114-`: `ghaahb3lsec.webp` Alan M., `u068d1b4pr.webp` Pablo B., `c3mx3z3w5kt.webp` Esteban V. · `SB_MSG/1791663680441-`: `cr0tattp1ss.webp` Leonel B., `8818z991fgk.webp` Emilio Z.
 - `FEAT_IMG_2` `SB_MSG/1791664562254-pgzyfsa1vdo.webp`. `FEAT_IMG_1` `SB_MSG/1775777133671-80hvv9dmxa.webp`.
@@ -77,6 +79,7 @@
 - Kit regalo `SB_PROD/kit-rodata-one-munequeras.webp`. Muñequeras `SB_MSG/1790638502334-*`. Home HERO `SB_MSG/1775772513540-16g7elmcuii.webp`. Repartidor real `SB_MSG/1787249204164-*`, `1787251752010-*`.
 
 ## Known Issues
+- **⚠️ (2026-12-05) Recorte Supabase en OTRAS páginas**: `ProductPageUI.tsx`, `GiftPDPUI.tsx`, `DeliveryPDPUI.tsx`, `DeliveryLandingUI.tsx`, `rodataReviews.ts`, `GiftPDPBlocks.tsx`, `AdvertorialEspalda.tsx`, `WristWrapPDPUI.tsx`, `GiftDetailsDrawer.tsx` usan `?width=` SIN `resize=contain` → fotos más anchas que ese width llegan cortadas a los lados. Revisar con cliente antes de cambiar (puede alterar encuadres actuales).
 - **Rodata Ruta (2026-12-05)**: sin reseñas (secciones ocultas). Sin QA de compra. Con pasajero marcado no hay pago exprés. La foto de 30 días y la galería (Dashboard) dicen "garantía" (choca con regla de copy "30 días para devolver"; imagen del cliente, avisado).
 - **Confirmación de entrega (2026-12-03)**: sin QA con pedido pagado real.
 - **imagegen sin créditos (2026-11-11)**.
@@ -85,6 +88,7 @@
 
 ## Pending / Future Sessions
 - **[ALTA]** Rodata Ruta: miniaturas de oferta + reseñas del cliente, QA móvil y compra de prueba (con/sin pasajero), quitar `no-listar` si se quiere en home.
+- **[ALTA]** Aplicar `resize=contain` al resto de la tienda (ver Known Issues) — confirmar con cliente.
 - **[ALTA]** QA confirmación de entrega. Apagar URL regalo al agotar. QA URL regalo y XXL.
 - **[ALTA]** Advertorial QA 14 variantes + embudo PostHog. QA links de pago. Formulario dirección MX.
 - **[MEDIA]** Advertorial repartidores. Muñequeras precio final. Merchant Center. **[CRÍTICA]** decisión `DEDE`.

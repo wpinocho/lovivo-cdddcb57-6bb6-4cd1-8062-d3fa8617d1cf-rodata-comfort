@@ -11,7 +11,7 @@ export const RUTA_CTA = 'MI TRASERO DICE GRACIAS'
 
 /** Fotos de secciones (las sube el cliente). La galería superior sale del producto en Dashboard. */
 const SB_MSG_IMG = 'https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/message-images/0f3c776b-9309-4486-bd63-fd732b7d8db1'
-const img = (file: string, width = 900) => `${SB_MSG_IMG}/${file}?width=${width}&quality=75`
+const img = (file: string, width = 900) => `${SB_MSG_IMG}/${file}?width=${width}&resize=contain&quality=75` // resize=contain: sin esto Supabase RECORTA a lo ancho
 
 export const RUTA_IMAGES = {
   offerMain: '',        // miniatura caja de oferta: cojín piloto

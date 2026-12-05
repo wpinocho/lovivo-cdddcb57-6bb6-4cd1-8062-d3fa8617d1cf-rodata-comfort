@@ -21,7 +21,7 @@ const PAGE_URL = `${SITE_URL}/productos/${RUTA_SLUG}`
 /** Supabase public URL → transformed (resized) URL */
 const sized = (url: string, w = 1200) =>
   url.includes('/storage/v1/object/public/')
-    ? `${url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/')}?width=${w}&quality=75`
+    ? `${url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/')}?width=${w}&resize=contain&quality=75`
     : url
 
 const useRutaMeta = (price: number | null, inStock: boolean, images: string[]) => {
