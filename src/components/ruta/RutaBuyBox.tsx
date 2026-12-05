@@ -224,10 +224,16 @@ export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, 
         </AccordionItem>
       </Accordion>
 
-      {/* Solo se vende aquí */}
+      {/* ¿Por qué comprarlo aquí? (antes "Solo se vende aquí") */}
       <div className="rounded-xl border border-brand-amber/30 bg-brand-amber/[0.06] p-4">
-        <p className="font-sora font-bold text-brand-amber text-sm mb-1">{RUTA_ONLY_HERE.title}</p>
-        <p className="text-brand-smoke text-sm font-inter leading-relaxed">{RUTA_ONLY_HERE.body}</p>
+        <p className="font-sora font-bold text-brand-amber text-sm mb-2">{RUTA_ONLY_HERE.title}</p>
+        <ul className="space-y-1.5">
+          {RUTA_ONLY_HERE.points.map(p => (
+            <li key={p} className="flex items-start gap-2 text-brand-smoke text-sm font-inter leading-relaxed">
+              <Check size={14} className="text-brand-amber flex-shrink-0 mt-1" />{p}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )

@@ -10,7 +10,7 @@
 - **Muñequeras RODATA (par)** slug `munequeras-rodata`, $449 / $599 PROVISIONAL. **Producto REGALO** id `f29e9557-…`, slug `regalo-munequeras-rodata`, $0.
 - **Rodata Ruta (creado 2026-12-05)** = cojín de gel de celdas para asiento de moto, MISMO producto/proveedor que SelleZen. id `b5fa81c1-9b39-4fab-80d0-c9c67668b16b`, slug `rodata-ruta`, **$899 / compare $1,499 (real)**. Sin variantes. Tags `ruta,cojin,rodata,no-listar`.
 - **Cojín de Pasajero Rodata Ruta**: id `6e758841-b4a2-4a96-8833-bac3a52a97c0`, slug `rodata-ruta-pasajero`, **$599**, sin compare_at. Solo upsell (checkbox) en PDP Ruta.
-- Ruta: specs proveedor (186 celdas, piloto 40×36.5×2.5, pasajero 31×21×2.5, 160 kg, +0.6 cm con 80 kg). **Funda QUITADA de la PDP 2026-12-05 (aún no hay stock; volver a ponerla cuando llegue, idea: gratis solo con copiloto)**. Copy sin "trasero" (nalgas solo en síntomas), pasajero → **copiloto**, CTA **"LO QUIERO"**. **30 días** para devolver. **Cliente PIDIÓ "Solo se vende aquí / copias de Amazon no son nuestras"**. **Reseñas Ruta: 22 reales (2026-12-05), rating 4.5.**
+- Ruta: specs proveedor (186 celdas, piloto 40×36.5×2.5, pasajero 31×21×2.5, 160 kg, +0.6 cm con 80 kg). **Funda QUITADA de la PDP 2026-12-05 (aún no hay stock; volver a ponerla cuando llegue, idea: gratis solo con copiloto)**. Copy sin "trasero" (nalgas solo en síntomas), pasajero → **copiloto**, CTA **"LO QUIERO"**. **30 días** para devolver. Caja "Solo se vende aquí" → **"¿Por qué comprarlo aquí?"** (2026-12-05, OK del cliente: en MX lo venden KASU y Mercado Libre). "Para quién" sigue FUERA (decisión del cliente). Instalación se queda igual: el cliente prepara un video tipo SelleZen. **Reseñas Ruta: 22 reales (2026-12-05), rating 4.5.**
 - Tono: directo, técnico-emocional, sin fluff. Habla como rider, no como médico.
 - **Avatar 1**: rider carretera → PDP · **Avatar 2**: repartidor → `/repartidores`. Tráfico 94% mobile, ~80% Meta Ads.
 - **Política oficial**: 30 días · devolución normal = cliente paga regreso · defectuoso = RODATA cubre · 1er cambio de talla SIN COSTO · reembolso máx 10 días hábiles · envío estándar gratis en MX · preparación 24–48 h.
@@ -51,6 +51,7 @@
 ### 📱 Mejora PDP móvil — Pasos 3–5 pendientes. 🏠 Formulario dirección MX (PLANEADO).
 
 ## Recent Changes
+- **🪑 Ruta: "Solo se vende aquí" → "¿Por qué comprarlo aquí?" con 3 razones (2026-12-05, Claude)**. Flujo: cambios directo a `main`; el cliente publica desde Lovivo (otro proyecto de Vercel es el que sirve rodata.store).
 - **🪑 Ruta: auditoría vs ZenRider/Motocush/BikerZonez/KASU aplicada (2026-12-05, Claude)**: sin funda, sección "problema" antes de Ingeniería, fecha de entrega bajo el CTA, acordeones 7→4, FAQ nueva (calor, copiloto, envío, OXXO), garantía "te regresamos tu dinero", cierre con resumen de oferta, OXXO/SPEI en pagos, barra global +1,000 riders. Detalle en cro-log.
 - **⭐ Ruta: 22 reseñas reales (5 con foto) con el mismo componente de Rodata One, antes de la comparativa + tira "Fotos reales de clientes · Ver todas" en buy box; `RodataReviews` ahora acepta props (2026-12-05)**.
 - **🪑 Ruta: fotos de secciones servidas ORIGINALES (`object/public`) + `SlotImage` `object-contain` (2026-12-05)**.

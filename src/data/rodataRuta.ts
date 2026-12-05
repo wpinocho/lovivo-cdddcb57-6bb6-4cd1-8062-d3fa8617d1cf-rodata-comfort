@@ -64,9 +64,15 @@ export const RUTA_BULLETS = [
 
 export const RUTA_PAYMENTS = ['Visa', 'Mastercard', 'Amex', 'PayPal', 'OXXO', 'SPEI', 'Apple Pay', 'Google Pay']
 
+// Antes "Solo se vende aquí" (cambiado 2026-12-05 con OK del cliente): en México lo venden KASU y Mercado Libre,
+// así que se dan razones verificables en vez de exclusividad.
 export const RUTA_ONLY_HERE = {
-  title: 'Solo se vende aquí.',
-  body: 'Si tu coxis y tu zona lumbar no notan la diferencia, tienes 30 días para devolverlo. Las copias que se venden en Amazon y en otros sitios no son nuestras. Solo aquí encontrarás el Rodata Ruta auténtico.',
+  title: '¿Por qué comprarlo aquí?',
+  points: [
+    `Sale de México y te llega en ${DELIVERY_RANGE_LABEL}, con número de guía.`,
+    '30 días para probarlo: si no te convence, te regresamos tu dinero.',
+    'Te atiende por WhatsApp la marca de Rodata One, la faja que usan más de 1,000 riders.',
+  ],
 }
 
 export const RUTA_SPECS = {
