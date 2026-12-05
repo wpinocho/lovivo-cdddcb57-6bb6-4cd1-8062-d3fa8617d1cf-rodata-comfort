@@ -5,7 +5,7 @@ import { RUTA_CTA } from "@/data/rodataRuta"
 
 /** Imagen de sección. Si aún no hay foto, muestra un hueco "Foto pendiente". */
 export const SlotImage = ({ src, alt, className, label }: { src: string; alt: string; className?: string; label?: string }) => {
-  if (src) return <img src={src} alt={alt} loading="lazy" className={cn("w-full h-full object-cover", className)} />
+  if (src) return <img src={src} alt={alt} loading="lazy" className={cn("w-full h-full object-contain bg-brand-carbon", className)} />
   return (
     <div className={cn("w-full h-full flex flex-col items-center justify-center gap-2 border border-dashed border-white/15 bg-brand-graphite text-brand-steel", className)}>
       <ImageIcon size={22} />

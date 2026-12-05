@@ -29,7 +29,7 @@ export const RutaSections = ({ onBuy, disabled }: Props) => {
           <div className="grid md:grid-cols-3 gap-5">
             {RUTA_ENGINEERING.items.map(it => (
               <article key={it.title} className="rounded-2xl overflow-hidden bg-brand-carbon border border-white/[0.07]">
-                <div className="aspect-square"><SlotImage src={RUTA_IMAGES[it.img]} alt={it.title} label={it.title} /></div>
+                <div className="aspect-square"><SlotImage src={RUTA_IMAGES[it.img]} alt={it.title} label={it.title} className="object-cover" /></div>
                 <div className="p-5">
                   <h3 className="font-sora font-bold text-brand-offwhite text-lg mb-2">{it.title}</h3>
                   <p className="text-brand-steel text-sm font-inter leading-relaxed mb-3">{it.body}</p>
