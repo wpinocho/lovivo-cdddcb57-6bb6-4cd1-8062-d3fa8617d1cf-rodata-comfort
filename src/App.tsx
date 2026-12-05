@@ -39,6 +39,7 @@ const DeliveryLanding = lazy(() => import('./pages/DeliveryLanding'));
 const WristWrapLanding = lazy(() => import('./pages/WristWrapLanding'));
 const GiftLanding = lazy(() => import('./pages/GiftLanding'));
 const AdvertorialEspalda = lazy(() => import('./pages/AdvertorialEspalda'));
+const RodataRuta = lazy(() => import('./pages/RodataRuta'));
 
 const queryClient = new QueryClient();
 
@@ -80,6 +81,9 @@ const App = () => (
                       <Routes>
                         <Route path="/" element={<Index />} />
                         <Route path="/productos/munequeras-rodata" element={<WristWrapLanding />} />
+                        <Route path="/productos/rodata-ruta" element={<RodataRuta />} />
+                        {/* Passenger cushion is only sold as an upsell inside the Rodata Ruta PDP */}
+                        <Route path="/productos/rodata-ruta-pasajero" element={<Navigate to="/productos/rodata-ruta" replace />} />
                         <Route path={GIFT_PDP_PATH} element={<GiftLanding />} />
                         {/* The $0 gift product is never sold on its own */}
                         <Route path="/productos/regalo-munequeras-rodata" element={<Navigate to={GIFT_PDP_PATH} replace />} />
