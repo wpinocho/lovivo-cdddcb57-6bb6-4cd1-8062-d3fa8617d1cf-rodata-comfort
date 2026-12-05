@@ -5,11 +5,15 @@
 // Imágenes: '' = hueco pendiente (se muestra un recuadro "Foto pendiente").
 // ─────────────────────────────────────────────────────────────
 
+// Auditoría 2026-12-05 (Claude): sin funda (aún no hay stock), "trasero" → nalgas solo en síntomas,
+// pasajero → copiloto, "dolor" solo en el título. Detalle en .lovivo/cro-log.md.
+
 import { computeReviewStats, type RodataReview } from './rodataReviews'
+import { DELIVERY_RANGE_LABEL } from '@/lib/delivery-estimate'
 
 export const RUTA_SLUG = 'rodata-ruta'
 export const RUTA_PASSENGER_SLUG = 'rodata-ruta-pasajero'
-export const RUTA_CTA = 'MI TRASERO DICE GRACIAS'
+export const RUTA_CTA = 'LO QUIERO'
 
 /** Fotos de secciones (las sube el cliente). La galería superior sale del producto en Dashboard. */
 // Archivo ORIGINAL (object/public), sin pasar por el transformador de Supabase: el render recortaba las fotos.
@@ -19,8 +23,7 @@ const img = (file: string, _width = 900) => `${SB_MSG_IMG}/${file}`
 
 export const RUTA_IMAGES = {
   offerMain: '',        // miniatura caja de oferta: cojín piloto
-  offerCover: '',       // miniatura funda protectora
-  offerPassenger: '',   // miniatura cojín pasajero
+  offerPassenger: '',   // miniatura cojín copiloto
   engCells: img('1796498482117-7csh3tziwrl.webp', 700),   // celdas independientes (mano presionando)
   engChannel: img('1796498482117-wxth08wkuo.webp', 700),  // canal central (pelvis + mapa de presión)
   engVent: img('1796498482117-1syc6b11u6w.webp', 700),    // núcleo ventilado (flujo de aire)
@@ -31,15 +34,12 @@ export const RUTA_IMAGES = {
 }
 
 export const RUTA_HERO = {
-  eyebrow: 'Para rutas largas · Touring, custom, trail',
-  title: 'Se acabó el dolor sobre la moto en las rutas largas',
-  subtitle: 'Rueda 8 horas sin acordarte ni una sola vez de tu trasero',
-  body: 'Tu asiento de fábrica te castiga el coxis y la zona lumbar en cuanto llevas una hora de ruta. Este cojín de celdas convierte el asiento duro en un apoyo firme. Por fin puedes rodar todo el día sin dolor.',
-  priceNote: 'Tu asiento duro pasa a ser firme y cómodo.',
-  passengerHint: '¿Sueles llevar a alguien atrás? Échale un ojo al Cojín de Pasajero (opción más abajo).',
+  eyebrow: 'Para rodadas largas · Touring, custom, doble propósito',
+  title: 'Se acabó el dolor sobre la moto en las rodadas largas',
+  subtitle: 'Rueda 8 horas sin acordarte ni una sola vez de tus nalgas',
+  body: 'A los 80 km ya vas buscando cómo sentarte. No es la edad: el asiento de fábrica carga casi todo tu peso en dos puntos y en el coxis. El Rodata Ruta va encima de tu asiento y lo reparte en 186 celdas de gel.',
+  passengerHint: '¿Llevas copiloto? Agrégale el suyo aquí abajo.',
 }
-
-export const RUTA_BIKE_TYPES = ['Touring', 'Custom', 'Trail', 'Deportiva', 'Scooter', 'Y más']
 
 export const RUTA_BRANDS = [
   'Italika', 'Honda', 'Yamaha', 'Suzuki', 'Bajaj', 'Vento', 'Kawasaki', 'KTM', 'BMW',
@@ -47,23 +47,22 @@ export const RUTA_BRANDS = [
   'Hero', 'TVS', 'Dinamo', 'Carabela', 'Indian', 'Voge', 'Otra / no encuentro mi moto',
 ]
 
+// Funda quitada 2026-12-05: no hay stock. Cuando llegue, volver a ponerla (idea: gratis solo con copiloto).
 export const RUTA_OFFER = {
-  cover: { title: 'La Funda protectora', perks: ['Anti-UV', 'Impermeable', 'Antipolvo'] },
-  returns: { title: '30 días para devolver' },
+  returns: { title: '30 días para probarlo en carretera', sub: 'Si no te convence, te regresamos tu dinero' },
   passenger: {
-    title: 'Cojín de Pasajero',
-    pitch: 'Piensa también en el trasero de quien va atrás 😏 Que tu pasajera favorita también vaya cómoda.',
-    extra: '+ su propia funda de regalo',
+    title: 'Cojín de copiloto',
+    pitch: 'Para que tu copiloto aguante la rodada completa (y deje de pedirte parar).',
   },
 }
 
 export const RUTA_BULLETS = [
-  'Mantiene el coxis y la zona lumbar en su posición natural',
-  'Menos hormigueo, y la vibración te cansa menos',
-  'Resistente y diseñado para viajes largos en moto',
+  'Más kilómetros entre paradas: 186 celdas de gel reparten tu peso en todo el asiento',
+  'Adiós nalgas dormidas: el canal del centro le quita la carga al coxis',
+  'Se instala en menos de 60 segundos, sin herramientas',
 ]
 
-export const RUTA_PAYMENTS = ['Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay', 'Google Pay']
+export const RUTA_PAYMENTS = ['Visa', 'Mastercard', 'Amex', 'PayPal', 'OXXO', 'SPEI', 'Apple Pay', 'Google Pay']
 
 export const RUTA_ONLY_HERE = {
   title: 'Solo se vende aquí.',
@@ -76,44 +75,60 @@ export const RUTA_SPECS = {
   note: 'Los dos cojines vienen con correas ajustables: se adaptan a cualquier asiento de moto.',
 }
 
-/** Acordeones del buy box. Envío/devolución se arman en el componente (usan la fecha estimada). */
+/** Sección "problema" (nueva 2026-12-05): va antes de Ingeniería. */
+export const RUTA_PROBLEM = {
+  eyebrow: 'No es la edad. Es el asiento.',
+  title: 'El asiento de fábrica está hecho para ir y venir, no para 300 km de carretera.',
+  listTitle: '¿Cuántas te pasan?',
+  items: [
+    'En el kilómetro 80 ya vas buscando cómo sentarte.',
+    'En la rodada, tú eres el que pide parar.',
+    'Se te duermen las nalgas o te hormiguea la pierna.',
+    'Te bajas de la moto y tardas en enderezarte la rabadilla.',
+    'Ya compraste un cojín de espuma y a las semanas quedó plano.',
+  ],
+  close: 'Si te pasan dos o más, no es que ya no aguantes: es cómo cae tu peso en el asiento. Para eso es el Rodata Ruta.',
+}
+
+/** Respuesta compartida: acordeón del buy box y FAQ. */
+const FIT_ANSWER = 'Le queda al asiento de piloto de touring, custom, doble propósito, naked y scooter. Mide 40 cm de largo y 36.5 cm de ancho atrás; si tu asiento es más angosto, puede sobresalir un poco de los lados. Sus 2 correas ajustables pasan por debajo del asiento, sin herramientas. ¿Dudas? Mándanos foto de tu asiento por WhatsApp.'
+
+/** Acordeones del buy box (de 7 a 4). Envío y garantía se arman en el componente (usan la fecha estimada). */
 export const RUTA_INFO = [
-  { q: 'Cómo funciona', a: 'Un cojín de celdas que se coloca sobre tu asiento de fábrica. Las celdas reparten la presión en vez de cargarla toda sobre tus isquiones (los huesos del trasero). El canal central libera el coxis. El aire circula por debajo. La pelvis se queda recta y las lumbares dejan de compensar. Te sientas, ruedas y te olvidas del dolor.' },
-  { q: '¿Es compatible con mi moto?', a: 'Sí. El Rodata Ruta se adapta a todos los asientos: touring, custom, trail, deportiva y scooter. Sus 2 correas ajustables pasan por debajo del asiento, sin herramientas ni modificaciones.' },
-  { q: '¿Me sube la altura del asiento?', a: 'Apenas: unos 0.6 cm una vez sentado, si pesas 80 kg. Te hundes en él, no te subes encima. Tus pies tocan el suelo en el mismo lugar que antes.' },
-  { q: '¿Hasta qué peso aguanta?', a: 'Hasta 160 kg. Las celdas reparten tu peso en vez de cargarlo sobre tus isquiones (los huesos del trasero).' },
+  { q: '¿Le queda a mi moto?', a: FIT_ANSWER },
 ]
 
 export const RUTA_ENGINEERING = {
   eyebrow: 'La ingeniería detrás de cada kilómetro',
-  title: 'Tres piezas de ingeniería que acaban con tu dolor.',
+  title: 'Tres piezas que reparten tu peso.',
   items: [
     { img: 'engCells' as const, title: 'Celdas independientes', body: 'Cada celda se comprime por separado bajo tu peso. La presión de tus puntos de apoyo se reparte por todo el asiento en vez de concentrarse en el mismo lugar.',
-      points: ['Quita la presión que te castiga los huesos del trasero.', 'Firme y flexible a la vez, se adapta a ti sin aguadarse.', 'Mantiene su forma, nunca toca fondo.'] },
+      points: ['Le quita la carga a los huesos de las nalgas.', 'Firme y flexible a la vez, se adapta a ti sin aguadarse.', 'Mantiene su forma, nunca toca fondo.'] },
     { img: 'engChannel' as const, title: 'Canal central', body: 'Un canal abierto en el centro del cojín quita la presión directa sobre el coxis.',
-      points: ['Deja respirar tu coxis.', 'Actúa justo donde empieza el dolor.', 'Menos presión en los nervios y menos hormigueo.'] },
-    { img: 'engVent' as const, title: 'Núcleo ventilado', body: 'Una estructura abierta deja que el aire circule sin parar bajo tu trasero.',
-      points: ['Vas fresco en las rutas de calor.', 'Menos irritación por el sudor.', 'Se acabaron las rozaduras del asiento.'] },
+      points: ['Deja respirar tu coxis.', 'Justo donde la rabadilla se queja primero.', 'Menos presión en los nervios y menos hormigueo.'] },
+    { img: 'engVent' as const, title: 'Núcleo ventilado', body: 'Una estructura abierta deja que el aire circule sin parar debajo de ti.',
+      points: ['Vas fresco en las rodadas con calor.', 'Menos irritación por el sudor.', 'Se acabaron las rozaduras del asiento.'] },
   ],
 }
 
 export const RUTA_COMPARISON = {
   eyebrow: 'No todas las soluciones valen lo mismo',
   title: 'Cojines de aire, de espuma, almohadillas de gel: por qué te dejan tirado.',
-  body: 'El cojín de aire resbala y te desestabiliza al frenar. La espuma viscoelástica se aplasta y queda plana en un verano. La almohadilla de gel plana te calienta el trasero en cuanto pega el sol. El Rodata Ruta resuelve los tres problemas de golpe con sus 186 celdas independientes, y además la vibración te cansa menos.',
+  body: 'El cojín de aire resbala y te desestabiliza al frenar. La espuma viscoelástica se aplasta y queda plana en un verano. La almohadilla de gel plana se calienta en cuanto pega el sol. El Rodata Ruta resuelve los tres problemas de golpe con sus 186 celdas independientes, y además la vibración te cansa menos.',
   cols: ['Rodata Ruta', 'Otras soluciones', 'Asiento a medida'],
   rows: [
     { label: 'Nunca toca fondo', v: [true, false, true] },
     { label: 'Estable, no resbala', v: [true, false, true] },
     { label: 'Ventilación integrada', v: [true, false, false] },
     { label: 'Alivia el coxis', v: [true, false, false] },
+    { label: 'Te lo llevas a otra moto', v: [true, true, false] },
     { label: 'Precio accesible', v: [true, true, false] },
   ],
 }
 
 export const RUTA_COMPAT = {
-  title: 'Compatible con tu moto, sea cual sea',
-  body: 'El ancho está estudiado para que se adapte a cualquier asiento. Custom, touring, trail: el cojín encaja sobre tu asiento de fábrica. Su base de malla antideslizante mantiene las celdas pegadas al asiento. Las correas pasan por debajo y lo fijan. No se mueve en curva, ni en autopista, ni con pasajero. Lo pones y a rodar.',
+  title: 'Compatible con tu moto',
+  body: 'Mide 40 cm de largo y 36.5 cm de ancho atrás, y encaja sobre el asiento de fábrica de touring, custom, doble propósito, naked y scooter. Si tu asiento es más angosto, puede sobresalir un poco de los lados. Su base de malla antideslizante lo mantiene pegado al asiento y las correas pasan por debajo para fijarlo. No se mueve en curva, ni en autopista, ni con copiloto. Lo pones y a rodar.',
 }
 
 export const RUTA_INSTALL = {
@@ -123,9 +138,9 @@ export const RUTA_INSTALL = {
 }
 
 export const RUTA_RETURN = {
-  eyebrow: '30 días para devolver',
-  title: 'Rueda 30 días. Si no te convence, lo devuelves.',
-  body: 'Pon tu Rodata Ruta y sal a rodar. Haz tus rutas largas, pruébalo con sol de mediodía, con pasajero, en autopista. Si tu trasero no nota la diferencia, tienes 30 días desde que lo recibes para devolverlo y te reembolsamos.',
+  eyebrow: 'El riesgo lo corremos nosotros',
+  title: 'Rueda 30 días. Si no te convence, te regresamos tu dinero.',
+  body: 'Pruébalo donde más se nota: en carretera, a mediodía y con copiloto. Si en 30 días desde que lo recibes no sientes la diferencia, mándanos un WhatsApp y te regresamos tu dinero.',
 }
 
 export const RUTA_HEIGHT = {
@@ -146,14 +161,16 @@ export const RUTA_FOR_WHO = {
 }
 
 export const RUTA_FAQ = [
-  { q: '¿Qué es el Rodata Ruta, exactamente?', a: 'Un cojín de celdas que se coloca sobre tu asiento de fábrica. Reparte la presión, saca el calor y te mantiene en tu lugar. Lo notas desde el primer kilómetro.' },
-  { q: '¿Le queda a MI moto?', a: 'Sí. El ancho está pensado para custom, touring, trail, deportiva y scooter. Se coloca sobre tu asiento de fábrica y las correas son universales.' },
-  { q: '¿Se resbala en marcha?', a: 'No. La base antideslizante y las correas lo fijan. Aguanta en curva, en autopista y con pasajero.' },
+  { q: '¿Le queda a mi moto?', a: FIT_ANSWER },
   { q: '¿Voy a ir sentado más alto?', a: 'No. Te hundes en él, no te subes encima: unos 0.6 cm más si pesas 80 kg. Tus pies tocan el suelo en el mismo lugar y tu inclinación no cambia.' },
-  { q: '¿Da calor?', a: 'Al contrario. La estructura abierta deja circular el aire y mantiene tu trasero seco.' },
+  { q: '¿Se resbala en marcha?', a: 'No. La base antideslizante y las correas lo fijan. Aguanta en curva, en autopista y con copiloto.' },
+  { q: '¿Se calienta al sol?', a: 'Mientras ruedas, la malla y las celdas dejan pasar el aire. Si dejas la moto estacionada al sol del mediodía, se calienta como cualquier asiento: quítalo o tápalo.' },
+  { q: '¿Sirve para mi copiloto?', a: 'Sí. El cojín de copiloto mide 31 × 21 cm. Lo agregas arriba, junto al tuyo.' },
+  { q: '¿Cuánto tarda en llegar?', a: `Sale en 24 a 48 horas con número de guía y llega en ${DELIVERY_RANGE_LABEL}. El envío es gratis a todo México.` },
   { q: '¿Cómo se limpia?', a: 'Con un trapo húmedo y jabón suave. Nada de solventes ni agua a presión.' },
+  { q: '¿Puedo pagar en OXXO?', a: 'Sí. Puedes pagar con tarjeta, PayPal, en OXXO o por transferencia SPEI.' },
   { q: 'Tengo una lesión (ciática, hernia…), ¿me sirve?', a: 'No es un producto médico ni sustituye un tratamiento. Si tienes una lesión, consulta primero a tu médico. Si lo pruebas, tienes 30 días para devolverlo.' },
-  { q: '¿Y si no me convence?', a: 'Tienes 30 días desde que lo recibes para devolverlo. Escríbenos por WhatsApp y te ayudamos.' },
+  { q: '¿Y si no me convence?', a: 'Tienes 30 días desde que lo recibes. Escríbenos por WhatsApp y te regresamos tu dinero.' },
 ]
 
 // ── RESEÑAS (SOLO REALES de RODATA — las envía el cliente). Vacío = sección oculta. ──

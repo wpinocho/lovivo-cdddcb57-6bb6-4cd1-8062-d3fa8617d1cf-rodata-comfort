@@ -1,15 +1,19 @@
-// Secciones bajo el buy box de Rodata Ruta (mismo orden que la PDP de referencia).
-import { Check, X, Wrench } from "lucide-react"
+// Secciones bajo el buy box de Rodata Ruta (mismo orden que la PDP de referencia + problema y cierre).
+import { Check, X, Wrench, Truck, RotateCcw } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { cn } from "@/lib/utils"
+import { getDeliveryRangeLong } from "@/lib/delivery-estimate"
 import RodataReviews from "@/components/RodataReviews"
 import {
   RUTA_IMAGES, RUTA_ENGINEERING, RUTA_STORIES, RUTA_COMPARISON, RUTA_COMPAT, RUTA_INSTALL, RUTA_RETURN,
-  RUTA_PHOTO_REVIEWS, RUTA_TEXT_REVIEWS, RUTA_HEIGHT, RUTA_HEIGHT_REVIEW, RUTA_FAQ,
+  RUTA_PHOTO_REVIEWS, RUTA_TEXT_REVIEWS, RUTA_HEIGHT, RUTA_HEIGHT_REVIEW, RUTA_FAQ, RUTA_PROBLEM,
 } from "@/data/rodataRuta"
 import { Eyebrow, SectionTitle, RutaCTA, SlotImage, RutaStars } from "./RutaUI"
 
-interface Props { onBuy: () => void; disabled?: boolean }
+/** Datos para la tarjeta de cierre (precio ya formateado; vacío mientras se resuelve el precio). */
+export interface RutaClosingInfo { image?: string; price?: string; compare?: string }
+
+interface Props { onBuy: () => void; disabled?: boolean; closing?: RutaClosingInfo }
 
 const DARK = "bg-brand-carbon"
 const ALT = "bg-brand-graphite border-y border-white/[0.06]"
@@ -17,11 +21,29 @@ const Wrap = ({ children, className }: { children: React.ReactNode; className?: 
   <div className={cn("max-w-6xl mx-auto px-4 sm:px-6 lg:px-8", className)}>{children}</div>
 )
 
-export const RutaSections = ({ onBuy, disabled }: Props) => {
-  const cta = (cls?: string) => <div className={cn("flex justify-center", cls)}><RutaCTA onClick={onBuy} disabled={disabled} /></div>
-
+export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
   return (
     <>
+      {/* 0. Problema (nuevo 2026-12-05) */}
+      <section id="problema" className={cn(DARK, "py-16 lg:py-20 border-t border-white/[0.06]")}>
+        <Wrap className="max-w-3xl">
+          <Eyebrow center>{RUTA_PROBLEM.eyebrow}</Eyebrow>
+          <SectionTitle center className="mb-8">{RUTA_PROBLEM.title}</SectionTitle>
+          <div className="rounded-2xl bg-brand-graphite border border-white/[0.07] p-5 sm:p-6">
+            <p className="font-sora font-bold text-brand-offwhite text-lg mb-4">{RUTA_PROBLEM.listTitle}</p>
+            <ul className="space-y-3">
+              {RUTA_PROBLEM.items.map(it => (
+                <li key={it} className="flex gap-3 text-brand-smoke text-sm sm:text-base font-inter">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-brand-amber flex-shrink-0" />
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 pt-4 border-t border-white/[0.08] text-brand-amber-light font-sora font-semibold text-sm sm:text-base leading-relaxed">{RUTA_PROBLEM.close}</p>
+          </div>
+        </Wrap>
+      </section>
+
       {/* 1. Ingeniería */}
       <section id="ingenieria" className={cn(ALT, "py-16 lg:py-20")}>
         <Wrap>
@@ -175,7 +197,6 @@ export const RutaSections = ({ onBuy, disabled }: Props) => {
               )}
             </div>
           </div>
-          {cta("mt-10")}
         </Wrap>
       </section>
 
@@ -191,7 +212,39 @@ export const RutaSections = ({ onBuy, disabled }: Props) => {
               </AccordionItem>
             ))}
           </Accordion>
-          {cta("mt-10")}
+        </Wrap>
+      </section>
+
+      {/* 10. Cierre con resumen de la oferta (nuevo 2026-12-05) */}
+      <section className={cn(ALT, "py-16 lg:py-20")}>
+        <Wrap className="max-w-3xl">
+          <Eyebrow center>La próxima rodada, completa</Eyebrow>
+          <div className="rounded-2xl border-2 border-brand-amber/60 bg-brand-carbon p-5 sm:p-6 grid sm:grid-cols-[200px_1fr] gap-5 items-center">
+            <div className="aspect-square rounded-xl overflow-hidden bg-brand-graphite max-w-[240px] w-full mx-auto">
+              <SlotImage src={closing?.image ?? ''} alt="Rodata Ruta sobre el asiento de una moto" className="object-cover" />
+            </div>
+            <div className="space-y-4">
+              <div>
+                <p className="font-sora font-bold text-brand-offwhite text-2xl">Rodata Ruta</p>
+                {closing?.price && (
+                  <p className="flex items-baseline gap-2 mt-1">
+                    <span className="font-sora font-bold text-brand-offwhite text-2xl">{closing.price}</span>
+                    {closing.compare && <span className="text-brand-steel/70 text-lg line-through font-inter">{closing.compare}</span>}
+                  </p>
+                )}
+              </div>
+              <ul className="space-y-2">
+                {[
+                  { icon: Truck, text: `Envío gratis · llega entre el ${getDeliveryRangeLong()}` },
+                  { icon: RotateCcw, text: '30 días para probarlo: si no te convence, te regresamos tu dinero' },
+                  { icon: Wrench, text: 'Se instala en menos de 60 segundos, sin herramientas' },
+                ].map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex gap-2.5 text-brand-smoke text-sm font-inter"><Icon size={15} className="text-brand-amber flex-shrink-0 mt-0.5" />{text}</li>
+                ))}
+              </ul>
+              <RutaCTA onClick={onBuy} disabled={disabled} className="w-full sm:w-full" />
+            </div>
+          </div>
         </Wrap>
       </section>
     </>

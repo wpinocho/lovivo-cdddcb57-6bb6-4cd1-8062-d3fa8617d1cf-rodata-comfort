@@ -70,7 +70,7 @@ export const EcommerceTemplate = ({
           <div className="w-px h-3 bg-white/20 flex-shrink-0" />
           <div className="flex items-center gap-1.5 text-brand-smoke text-xs font-medium">
             <span className="text-brand-amber text-[11px]">♥</span>
-            <span><span className="text-brand-offwhite font-semibold">+800 riders</span> felices</span>
+            <span><span className="text-brand-offwhite font-semibold">+1,000 riders</span> felices</span>
           </div>
         </div>
       </div>

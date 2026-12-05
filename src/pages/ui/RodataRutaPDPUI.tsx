@@ -123,7 +123,7 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
       {/* Barra de oferta */}
       {pct && (
         <div className="bg-brand-amber text-brand-carbon text-center text-xs sm:text-sm font-sora font-bold py-2 px-4">
-          -{pct}% + FUNDA DE REGALO · Envío gratis a todo México
+          -{pct}% · Envío gratis a todo México · 30 días para probarlo
         </div>
       )}
 
@@ -184,7 +184,15 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
         </div>
       </section>
 
-      <RutaSections onBuy={onBuy} disabled={logic.isPriceResolving} />
+      <RutaSections
+        onBuy={onBuy}
+        disabled={logic.isPriceResolving}
+        closing={{
+          image: images[0],
+          price: logic.isPriceResolving ? undefined : logic.formatMoney(logic.currentPrice),
+          compare: !logic.isPriceResolving && pct ? logic.formatMoney(compare as number) : undefined,
+        }}
+      />
 
       {/* Barra fija móvil */}
       <div className={cn("fixed bottom-0 inset-x-0 z-40 md:hidden bg-brand-carbon/95 backdrop-blur border-t border-white/[0.08] px-4 py-3 transition-transform duration-300", showSticky ? "translate-y-0" : "translate-y-full")}>

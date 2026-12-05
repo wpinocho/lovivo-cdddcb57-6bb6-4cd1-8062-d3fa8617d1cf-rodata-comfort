@@ -47,6 +47,13 @@
 - **Result**: (fill in after 5-7 days) before% → after%, verdict: ✅ kept / ❌ reverted / ➡️ inconclusive
 -->
 
+### 2026-12-05 — Rodata Ruta: auditoría de PDP aplicada (copy/estructura, NO experimento)
+- **Hypothesis**: la PDP era una copia casi literal de SelleZen (España): "trasero" 13 veces, "dolor" 5, funda prometida sin stock, sin fecha de entrega junto al CTA y sin sección de problema. Hablar como rider mexicano, mostrar la fecha de entrega y quitar lo que no se puede cumplir sube la conversión PDP→compra.
+- **Change**: funda fuera (barra, etiqueta de precio, oferta, copiloto) · título "rodadas largas", subtítulo "tus nalgas", descripción nueva · fuera fila de tipos de moto y línea "Tu asiento duro…" · "Otra" en selector → link a WhatsApp · CTA "LO QUIERO" + "Pídelo hoy y te llega entre el …" · trust "30 días para probarlo / Te atendemos por WhatsApp" · acordeones 7→4 (Medidas y qué incluye, ¿Le queda?, Envío, Garantía) · sección nueva "No es la edad. Es el asiento." antes de Ingeniería · Ingeniería/comparativa/compatible/garantía/FAQ sin "trasero"; FAQ +calor al sol, copiloto, tiempo de envío, OXXO · fila "Te lo llevas a otra moto" · cierre con resumen de oferta · OXXO y SPEI en pagos · barra global +1,000 riders. Sin tocar: "Solo se vende aquí" (pedido del cliente), instalación (falta verificar forma rápida), galería (Dashboard), precios (BD).
+- **Files**: src/data/rodataRuta.ts, src/components/ruta/RutaBuyBox.tsx, src/components/ruta/RutaSections.tsx, src/pages/ui/RodataRutaPDPUI.tsx, src/templates/EcommerceTemplate.tsx
+- **Metric to watch**: CVR PDP Ruta → compra y clics al CTA (móvil). Ojo: producto nuevo, sin baseline limpio; cambia también la mezcla de anuncios.
+- **Result**: (leer ~2026-12-12)
+
 ## Active Experiments
 <!-- A/B tests currently running. Include flag_key, start date, variants, and target metric. -->
 _(Ninguno activo desde 2026-10-07.)_
