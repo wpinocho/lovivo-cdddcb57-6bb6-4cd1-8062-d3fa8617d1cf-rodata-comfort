@@ -198,9 +198,9 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
                   <span className="text-brand-amber text-xs font-sora font-semibold uppercase tracking-[0.18em]">{RUTA_HERO.eyebrow}</span>
                 </div>
               )}
-              <h1 className="font-sora font-bold text-brand-offwhite text-3xl sm:text-4xl leading-tight uppercase">{RUTA_HERO.title}</h1>
+              <h1 className="font-sora font-bold text-brand-offwhite text-[26px] leading-[1.15] sm:text-4xl sm:leading-tight uppercase">{RUTA_HERO.title}</h1>
               <p className="text-brand-amber-light font-sora font-semibold text-base">{RUTA_HERO.subtitle}</p>
-              <p className="text-brand-smoke text-sm sm:text-base font-inter leading-relaxed">{RUTA_HERO.body}</p>
+              <p className="text-brand-smoke text-[15px] sm:text-base font-inter leading-relaxed">{RUTA_HERO.body}</p>
               <RutaBuyBox
                 logic={logic} passenger={passenger} withPassenger={withPassenger}
                 setWithPassenger={setWithPassenger} onBuy={onBuy} ctaRef={ctaRef}

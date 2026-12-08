@@ -8,7 +8,7 @@ const INITIAL_TEXT_REVIEWS = 5
 const LOAD_MORE_STEP = 10
 
 const ReviewStars = ({ count, size = 12 }: { count: number; size?: number }) => (
-  <div className="flex gap-0.5" aria-label={`${count} de 5 estrellas`}>
+  <div className="flex gap-0.5 flex-shrink-0" aria-label={`${count} de 5 estrellas`}>
     {[1, 2, 3, 4, 5].map(s => (
       <Star
         key={s}
@@ -20,14 +20,14 @@ const ReviewStars = ({ count, size = 12 }: { count: number; size?: number }) => 
 )
 
 const ReviewerLine = ({ review }: { review: RodataReview }) => (
-  <div className="flex items-center gap-3">
+  <div className="flex items-center gap-3 min-w-0">
     <div className="h-9 w-9 rounded-full bg-brand-amber/15 border border-brand-amber/30 flex items-center justify-center flex-shrink-0">
       <span className="font-sora font-bold text-brand-amber text-sm">{review.name.charAt(0)}</span>
     </div>
     <div className="flex-1 min-w-0">
-      <p className="font-sora font-semibold text-brand-offwhite text-sm flex items-center gap-1.5">
-        {review.name}
-        <Check size={11} className="text-brand-amber" aria-hidden />
+      <p className="font-sora font-semibold text-brand-offwhite text-sm flex items-center gap-1.5 min-w-0">
+        <span className="truncate">{review.name}</span>
+        <Check size={11} className="text-brand-amber flex-shrink-0" aria-hidden />
       </p>
       <p className="text-brand-steel text-xs font-inter truncate">
         {review.tag ?? "Compra verificada"}
@@ -39,11 +39,9 @@ const ReviewerLine = ({ review }: { review: RodataReview }) => (
 
 /** Tarjeta de reseña (texto + foto opcional) usada en la lista y en el modal */
 const ReviewCard = ({ review, productName }: { review: RodataReview; productName: string }) => (
-  <article className="bg-brand-graphite border border-white/[0.07] rounded-2xl p-5 flex flex-col gap-3">
-    <div className="flex items-start justify-between gap-3">
-      <ReviewerLine review={review} />
-      <ReviewStars count={review.stars} />
-    </div>
+  <article className="min-w-0 bg-brand-graphite border border-white/[0.07] rounded-2xl p-5 flex flex-col gap-3">
+    <ReviewerLine review={review} />
+    <ReviewStars count={review.stars} />
     <blockquote className="text-brand-smoke text-sm font-inter leading-relaxed">"{review.text}"</blockquote>
     {review.photo && (
       <img
@@ -192,7 +190,7 @@ const RodataReviews = ({
         </div>
 
         {/* Reseñas de texto — 5 iniciales, luego de 10 en 10 */}
-        <div className="grid md:grid-cols-2 gap-4 mt-6" aria-live="polite">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6" aria-live="polite">
           {visibleText.map((review, i) => (
             <ReviewCard key={`${review.name}-${review.date ?? i}`} review={review} productName={productName} />
           ))}

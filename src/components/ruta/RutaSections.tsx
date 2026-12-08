@@ -41,7 +41,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
                 <div className="aspect-square"><SlotImage src={RUTA_IMAGES[it.img]} alt={it.title} label={it.title} className="object-cover" /></div>
                 <div className="p-5">
                   <h3 className="font-sora font-bold text-brand-offwhite text-lg mb-2">{it.title}</h3>
-                  <p className="text-brand-steel text-sm font-inter leading-relaxed mb-3">{it.body}</p>
+                  <p className="text-brand-smoke/80 text-sm font-inter leading-relaxed mb-3">{it.body}</p>
                   <ul className="space-y-1.5">
                     {it.points.map(p => <li key={p} className="flex gap-2 text-brand-smoke text-sm font-inter"><Check size={15} className="text-brand-amber flex-shrink-0 mt-0.5" />{p}</li>)}
                   </ul>
@@ -70,7 +70,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
                   <div className="aspect-[4/3]"><SlotImage src={s.photo} alt={`${s.name} en su moto`} /></div>
                   <div className="p-5">
                     <p className="font-sora font-bold text-brand-offwhite mb-2">«{s.quote}»</p>
-                    <p className="text-brand-steel text-sm font-inter leading-relaxed mb-3">{s.text}</p>
+                    <p className="text-brand-smoke/80 text-sm font-inter leading-relaxed mb-3">{s.text}</p>
                     <p className="text-brand-amber text-xs font-sora font-semibold">{s.name}{s.age ? `, ${s.age} años` : ''}</p>
                   </div>
                 </article>
@@ -102,7 +102,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
 
       {/* 4. Comparativa */}
       <section className={cn(DARK, "py-16 lg:py-20")}>
-        <Wrap className="grid lg:grid-cols-2 gap-10 items-center">
+        <Wrap className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div>
             <Eyebrow>{RUTA_COMPARISON.eyebrow}</Eyebrow>
             <SectionTitle className="mb-4">{RUTA_COMPARISON.title}</SectionTitle>
@@ -138,7 +138,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
 
       {/* 5. Le queda a tu moto y no te sube (antes dos secciones: Compatible + Tu asiento no sube) */}
       <section className={cn(ALT, "py-16 lg:py-20")}>
-        <Wrap className="grid lg:grid-cols-2 gap-10 items-center">
+        <Wrap className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="aspect-square rounded-2xl overflow-hidden"><SlotImage src={RUTA_IMAGES.height} alt="El cojín mide 2.5 cm en reposo y solo 0.6 cm una vez sentado" label="altura" /></div>
           <div>
             <Eyebrow>{RUTA_FIT.eyebrow}</Eyebrow>
@@ -150,7 +150,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
                   <div className="h-9 w-9 rounded-full bg-brand-amber/15 border border-brand-amber/30 flex items-center justify-center flex-shrink-0"><Check size={16} className="text-brand-amber" /></div>
                   <div>
                     <h3 className="font-sora font-bold text-brand-offwhite text-base">{p.title}</h3>
-                    <p className="text-brand-steel text-sm font-inter leading-relaxed mt-1">{p.body}</p>
+                    <p className="text-brand-smoke/80 text-sm font-inter leading-relaxed mt-1">{p.body}</p>
                   </div>
                 </div>
               ))}
@@ -169,7 +169,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
 
       {/* 6. Instalación — video vertical del cliente + pasos (celular: video arriba; desktop: video a la izquierda) */}
       <section className={cn(DARK, "py-16 lg:py-20")}>
-        <Wrap className="grid md:grid-cols-[minmax(0,340px)_1fr] gap-8 md:gap-12 items-center max-w-5xl">
+        <Wrap className="grid grid-cols-1 md:grid-cols-[minmax(0,340px)_1fr] gap-8 md:gap-12 items-center max-w-5xl">
           <SectionTitle center className="md:hidden">{RUTA_INSTALL.title}</SectionTitle>
           <RutaInstallVideo
             src={RUTA_INSTALL.video}
@@ -194,7 +194,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
 
       {/* 7. 30 días */}
       <section className={cn(ALT, "py-16 lg:py-20")}>
-        <Wrap className="grid lg:grid-cols-2 gap-10 items-center">
+        <Wrap className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="aspect-square rounded-2xl overflow-hidden"><SlotImage src={RUTA_IMAGES.returns} alt="Rider con el Rodata Ruta: 30 días para probarlo" label="30 días" /></div>
           <div>
             <Eyebrow>{RUTA_RETURN.eyebrow}</Eyebrow>
@@ -213,7 +213,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
             {RUTA_FAQ.map(({ q, a }) => (
               <AccordionItem key={q} value={q} className="border border-white/[0.08] rounded-xl bg-brand-graphite px-4 data-[state=open]:border-brand-amber/25">
                 <AccordionTrigger className="font-sora font-semibold text-brand-offwhite text-sm py-4 hover:no-underline [&>svg]:text-brand-amber text-left">{q}</AccordionTrigger>
-                <AccordionContent className="text-brand-steel text-sm font-inter leading-relaxed pb-4">{a}</AccordionContent>
+                <AccordionContent className="text-brand-smoke/80 text-sm font-inter leading-relaxed pb-4">{a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

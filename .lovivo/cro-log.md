@@ -61,6 +61,13 @@
 - **Metric to watch**: CVR PDP Ruta → compra; clics a `#buybox` desde el encabezado; evento `ruta_moto_seleccionada` (qué motos traen los visitantes).
 - **Result**: (leer ~2026-12-15)
 
+### 2026-12-08 — Rodata Ruta: revisión final antes de pauta (legibilidad + scroll lateral; NO experimento)
+- **Hypothesis**: el público es mayor; un scroll lateral en celulares angostos y textos grises de bajo contraste (2.8:1) estorban la lectura y la confianza.
+- **Change**: sin scroll lateral en ningún ancho de 320 a 1024 px (tarjetas de reseña con `min-w-0`, estrellas debajo del nombre como en las tarjetas con foto, rejillas `grid-cols-1`); H1 en celular de 30 px/4 líneas a 26 px/3 líneas; texto del hero 14 → 15 px; respuestas de FAQ, acordeones de la caja de compra, textos de Ingeniería y de Compatibilidad de `steel` a `smoke/80` (~6.8:1); "Si no te convence…" y subtítulos de confianza más grandes y claros. Las reseñas también cambian en Rodata One (componente compartido).
+- **Files**: src/components/RodataReviews.tsx, src/components/ruta/RutaSections.tsx, src/components/ruta/RutaBuyBox.tsx, src/pages/ui/RodataRutaPDPUI.tsx
+- **Metric to watch**: mismo que la auditoría 2 (se lee junto, ~2026-12-15).
+- **Result**: (leer ~2026-12-15)
+
 ## Active Experiments
 <!-- A/B tests currently running. Include flag_key, start date, variants, and target metric. -->
 _(Ninguno activo desde 2026-10-07.)_

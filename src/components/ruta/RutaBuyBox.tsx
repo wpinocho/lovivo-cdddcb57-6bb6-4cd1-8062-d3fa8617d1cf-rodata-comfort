@@ -27,7 +27,7 @@ interface Props {
 
 const accItem = "border border-white/[0.08] rounded-xl bg-brand-graphite px-4 data-[state=open]:border-brand-amber/25 transition-colors"
 const accTrigger = "font-sora font-semibold text-brand-smoke text-sm py-3.5 hover:no-underline hover:text-brand-offwhite [&>svg]:text-brand-amber text-left"
-const accContent = "text-brand-steel text-sm font-inter leading-relaxed pb-4"
+const accContent = "text-brand-smoke/80 text-sm font-inter leading-relaxed pb-4"
 
 export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, onBuy, ctaRef }: Props) => {
   const [expressAvailable, setExpressAvailable] = useState(false)
@@ -75,7 +75,7 @@ export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, 
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-sora font-semibold text-brand-offwhite text-xs">+ {RUTA_OFFER.returns.title}</p>
-            <p className="text-brand-steel text-[11px] font-inter">{RUTA_OFFER.returns.sub}</p>
+            <p className="text-brand-smoke/70 text-xs font-inter">{RUTA_OFFER.returns.sub}</p>
           </div>
           <span className="text-brand-amber text-xs font-sora font-bold italic">Incluido</span>
         </div>
@@ -156,7 +156,7 @@ export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, 
           <div key={label} className="flex flex-col items-center text-center gap-1">
             <div className="h-8 w-8 rounded-full bg-brand-amber/10 border border-brand-amber/20 flex items-center justify-center"><Icon size={13} className="text-brand-amber" /></div>
             <p className="text-brand-smoke text-[11px] font-sora font-semibold leading-tight">{label}</p>
-            <p className="text-brand-steel text-[10px] font-inter">{sub}</p>
+            <p className="text-brand-smoke/60 text-[11px] font-inter leading-tight">{sub}</p>
           </div>
         ))}
       </div>

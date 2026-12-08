@@ -52,6 +52,7 @@
 ### 📱 Mejora PDP móvil — Pasos 3–5 pendientes. 🏠 Formulario dirección MX (PLANEADO).
 
 ## Recent Changes
+- **🔎 Ruta: revisión final antes de pauta (2026-12-08, Claude)**: sin scroll lateral de 320 a 1024 px (reseñas: `min-w-0` + estrellas debajo del nombre, también en Rodata One); H1 celular 26 px (3 líneas); hero 15 px; textos de FAQ/acordeones/Ingeniería/Compatibilidad en `text-brand-smoke/80` (no volver a `text-brand-steel` en párrafos: contraste 2.8:1, público mayor).
 - **🎬 Ruta: video de instalación del cliente en "Se instala en menos de 60 segundos" (2026-12-08)**: original 1080×1920 21 MB → 540×960 5.2 MB; póster = fotograma con cojín puesto. Celular: título → video (máx 300 px) → pasos 2×2. Desktop: video izq (340 px) + pasos en lista der. Carga diferida, sin sonido, en bucle, se pausa fuera de pantalla.
 - **🪑 Ruta: auditoría 2 aplicada (2026-12-08, Claude)**: orden Ingeniería → Reseñas → Problema → Comparativa; Ingeniería en carrusel en celular; "Compatible" + "Tu asiento no sube" unidas (`RUTA_FIT`); sin barra naranja, "-40%" sobre la galería; selector marca + modelo (`RutaFitSelector`, `src/data/rutaFitment.ts`; evento PostHog `ruta_moto_seleccionada`). `EcommerceTemplate` acepta `buyHref`, `logoHref`, `footerBlurb`, `whatsappMessage`.
 - **🪑 Ruta: "Solo se vende aquí" → "¿Por qué comprarlo aquí?" (2026-12-05)**. Flujo: cambios directo a `main`; el cliente publica desde Lovivo.
