@@ -161,6 +161,9 @@ export const RUTA_INSTALL = {
   title: 'Se instala en menos de 60 segundos, sin herramientas.',
   steps: ['Quita tu asiento de fábrica.', 'Pasa las correas por debajo.', 'Vuelve a montar el asiento.', 'Coloca el cojín y abrocha las hebillas.'],
   note: 'Sin herramientas, sin cortar nada. Listo, a rodar.',
+  /** Video vertical del cliente (2026-12-08), comprimido a 540×960 (~5 MB). Original 1080p en store-videos/messages/…/1796755924117-dbhpucycgk.mp4 */
+  video: 'https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/object/public/store-videos/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf/ruta-instalacion-540.mp4',
+  poster: 'https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/object/public/product-images/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf/ruta-instalacion-poster-5.webp',
 }
 
 export const RUTA_RETURN = {

@@ -11,6 +11,7 @@ import {
   RUTA_PHOTO_REVIEWS, RUTA_TEXT_REVIEWS, RUTA_HEIGHT_REVIEW, RUTA_FAQ, RUTA_PROBLEM,
 } from "@/data/rodataRuta"
 import { Eyebrow, SectionTitle, RutaCTA, SlotImage, RutaStars } from "./RutaUI"
+import { RutaInstallVideo } from "./RutaInstallVideo"
 
 /** Datos para la tarjeta de cierre (precio ya formateado; vacío mientras se resuelve el precio). */
 export interface RutaClosingInfo { image?: string; price?: string; compare?: string }
@@ -166,19 +167,28 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
         </Wrap>
       </section>
 
-      {/* 6. Instalación (pendiente: video del cliente tipo SelleZen) */}
+      {/* 6. Instalación — video vertical del cliente + pasos (celular: video arriba; desktop: video a la izquierda) */}
       <section className={cn(DARK, "py-16 lg:py-20")}>
-        <Wrap>
-          <SectionTitle center className="mb-10">{RUTA_INSTALL.title}</SectionTitle>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {RUTA_INSTALL.steps.map((s, i) => (
-              <div key={s} className="rounded-2xl bg-brand-graphite border border-white/[0.07] p-5 text-center">
-                <div className="h-10 w-10 mx-auto rounded-full bg-brand-amber text-brand-carbon font-sora font-bold flex items-center justify-center mb-3">{i + 1}</div>
-                <p className="text-brand-smoke text-sm font-inter">{s}</p>
-              </div>
-            ))}
+        <Wrap className="grid md:grid-cols-[minmax(0,340px)_1fr] gap-8 md:gap-12 items-center max-w-5xl">
+          <SectionTitle center className="md:hidden">{RUTA_INSTALL.title}</SectionTitle>
+          <RutaInstallVideo
+            src={RUTA_INSTALL.video}
+            poster={RUTA_INSTALL.poster}
+            label="Cómo se instala el Rodata Ruta"
+            className="max-w-[300px] md:max-w-none mx-auto"
+          />
+          <div>
+            <SectionTitle className="hidden md:block mb-8">{RUTA_INSTALL.title}</SectionTitle>
+            <ol className="grid grid-cols-2 md:grid-cols-1 gap-3">
+              {RUTA_INSTALL.steps.map((s, i) => (
+                <li key={s} className="rounded-2xl bg-brand-graphite border border-white/[0.07] p-4 flex flex-col md:flex-row items-center md:items-center gap-3 text-center md:text-left">
+                  <span className="h-9 w-9 rounded-full bg-brand-amber text-brand-carbon font-sora font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
+                  <p className="text-brand-smoke text-sm font-inter">{s}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="flex items-center justify-center md:justify-start gap-2 text-brand-amber text-sm font-sora font-semibold mt-6"><Wrench size={15} />{RUTA_INSTALL.note}</p>
           </div>
-          <p className="flex items-center justify-center gap-2 text-brand-amber text-sm font-sora font-semibold mt-6"><Wrench size={15} />{RUTA_INSTALL.note}</p>
         </Wrap>
       </section>
 
