@@ -21,8 +21,12 @@ const SB_MSG_IMG = 'https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/object/p
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const img = (file: string, _width = 900) => `${SB_MSG_IMG}/${file}`
 
+/** Foto del cojín solo (fondo gris, sin texto), de la galería del producto. Para miniaturas y la tarjeta de cierre. */
+const PRODUCT_CLEAN = 'https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/product-images/products/70kc37b9ff.webp?width=600&resize=contain&quality=75'
+
 export const RUTA_IMAGES = {
-  offerMain: '',        // miniatura caja de oferta: cojín piloto
+  offerMain: PRODUCT_CLEAN, // miniatura caja de oferta: cojín piloto (sin texto; la portada con letras no se lee en 60 px)
+  productClean: PRODUCT_CLEAN, // tarjeta de cierre
   offerPassenger: '',   // miniatura cojín copiloto
   engCells: img('1796498482117-7csh3tziwrl.webp', 700),   // celdas independientes (mano presionando)
   engChannel: img('1796498482117-wxth08wkuo.webp', 700),  // canal central (pelvis + mapa de presión)
@@ -41,11 +45,20 @@ export const RUTA_HERO = {
   passengerHint: '¿Llevas copiloto? Agrégale el suyo aquí abajo.',
 }
 
-export const RUTA_BRANDS = [
-  'Italika', 'Honda', 'Yamaha', 'Suzuki', 'Bajaj', 'Vento', 'Kawasaki', 'KTM', 'BMW',
-  'Harley-Davidson', 'Royal Enfield', 'Triumph', 'Ducati', 'Benelli', 'CFMOTO', 'Kymco',
-  'Hero', 'TVS', 'Dinamo', 'Carabela', 'Indian', 'Voge', 'Otra / no encuentro mi moto',
+/** Selector de compatibilidad (2026-12-08): las más comunes en México arriba y luego todas A–Z.
+ *  Italika >60% del mercado; Bajaj es la 3a más vendida. Modelos en src/data/rutaFitment.ts (carga aparte). */
+export const RUTA_BRANDS_TOP = ['Italika', 'Bajaj', 'Honda', 'Yamaha', 'Suzuki', 'Vento']
+export const RUTA_BRANDS_ALL = [
+  'Aprilia', 'Bajaj', 'BDS', 'Benda', 'Benelli', 'BMW', 'Bolton', 'Can-Am',
+  'Carabela', 'CFLITE', 'CFMOTO', 'Daytona', 'Dinamo', 'Ducati', 'GASGAS', 'Haojue',
+  'Harley-Davidson', 'Hercules', 'Hero', 'Honda', 'Husqvarna', 'Hyosung', 'Indian', 'Islo',
+  'Italika', 'Jiajue', 'Kawasaki', 'Kayo', 'Keeway', 'KTM', 'Kurazai', 'Kymco',
+  'LetBe', 'Lifan', 'MB Motos', 'Montier', 'Morbidelli', 'Moto Avanzada', 'Moto Guzzi', 'Moto Morini',
+  'MV Agusta', 'Piaggio', 'Piston', 'QJ Motor', 'Royal Enfield', 'Ryder', 'Sharmax', 'Suzuki',
+  'Treck', 'Tribu', 'Triumph', 'TVS', 'UM', 'Veloci', 'Vento', 'Vespa',
+  'Victory', 'Voge', 'Yamaha', 'Zmoto', 'Zontes',
 ]
+export const RUTA_BRAND_OTHER = 'Otra / no encuentro mi moto'
 
 // Funda quitada 2026-12-05: no hay stock. Cuando llegue, volver a ponerla (idea: gratis solo con copiloto).
 export const RUTA_OFFER = {
@@ -78,7 +91,7 @@ export const RUTA_ONLY_HERE = {
 export const RUTA_SPECS = {
   rider: ['Largo: 40 cm', 'Ancho: 36.5 cm', 'Grosor: 2.5 cm', 'Carga máxima: 160 kg', 'Altura añadida: unos 0.6 cm, tu asiento se queda a la misma altura'],
   passenger: ['Largo: 31 cm', 'Ancho: 21 cm', 'Grosor: 2.5 cm', 'Carga máxima: 160 kg', 'Altura añadida: unos 0.6 cm, tu asiento se queda a la misma altura'],
-  note: 'Los dos cojines vienen con correas ajustables: se adaptan a cualquier asiento de moto.',
+  note: 'Incluye el cojín y sus 2 correas ajustables.',
 }
 
 /** Sección "problema" (nueva 2026-12-05): va antes de Ingeniería. */
@@ -90,10 +103,10 @@ export const RUTA_PROBLEM = {
     'En el kilómetro 80 ya vas buscando cómo sentarte.',
     'En la rodada, tú eres el que pide parar.',
     'Se te duermen las nalgas o te hormiguea la pierna.',
-    'Te bajas de la moto y tardas en enderezarte la rabadilla.',
+    'Te bajas de la moto con la rabadilla entumida y tardas en enderezarte.',
     'Ya compraste un cojín de espuma y a las semanas quedó plano.',
   ],
-  close: 'Si te pasan dos o más, no es que ya no aguantes: es cómo cae tu peso en el asiento. Para eso es el Rodata Ruta.',
+  close: 'Si te pasan dos o más, no es que ya no aguantes: es cómo cae tu peso en el asiento. Y no, no se arregla con cualquier cojín.',
 }
 
 /** Respuesta compartida: acordeón del buy box y FAQ. */
@@ -132,9 +145,16 @@ export const RUTA_COMPARISON = {
   ],
 }
 
-export const RUTA_COMPAT = {
-  title: 'Compatible con tu moto',
-  body: 'Mide 40 cm de largo y 36.5 cm de ancho atrás, y encaja sobre el asiento de fábrica de touring, custom, doble propósito, naked y scooter. Si tu asiento es más angosto, puede sobresalir un poco de los lados. Su base de malla antideslizante lo mantiene pegado al asiento y las correas pasan por debajo para fijarlo. No se mueve en curva, ni en autopista, ni con copiloto. Lo pones y a rodar.',
+/** Sección unida 2026-12-08: antes "Compatible con tu moto" + "Tu asiento no sube" (repetían que no se mueve). */
+export const RUTA_FIT = {
+  eyebrow: 'Compatibilidad y altura',
+  title: 'Le queda a tu moto y no te sube',
+  body: 'Mide 40 cm de largo y 36.5 cm de ancho atrás, y encaja sobre el asiento de fábrica de touring, custom, doble propósito, naked y scooter. Si tu asiento es más angosto, puede sobresalir un poco de los lados.',
+  points: [
+    { title: '0.6 cm: imperceptible.', body: 'Si pesas 80 kg, las celdas se aplastan al sentarte: ganas apenas 0.6 cm. Apoyas los pies en el mismo lugar que antes.' },
+    { title: 'Tu postura no cambia.', body: 'Ni tu inclinación, ni la distancia al manubrio, ni el ángulo de las rodillas. Sientes la moto exactamente como siempre.' },
+    { title: 'No se mueve.', body: 'La base antideslizante y las 2 correas lo pegan a tu asiento: no resbala al frenar ni se mueve en curva, en autopista o con copiloto.' },
+  ],
 }
 
 export const RUTA_INSTALL = {
@@ -149,16 +169,6 @@ export const RUTA_RETURN = {
   body: 'Pruébalo donde más se nota: en carretera, a mediodía y con copiloto. Si en 30 días desde que lo recibes no sientes la diferencia, mándanos un WhatsApp y te regresamos tu dinero.',
 }
 
-export const RUTA_HEIGHT = {
-  eyebrow: 'Altura del asiento y equilibrio',
-  title: 'Tu asiento no sube',
-  body: 'El problema número 1 de los cojines para asiento es que cambian la altura y el equilibrio de la moto. Con el Rodata Ruta, eso no pasa.',
-  points: [
-    { title: '0.6 cm: imperceptible.', body: 'Si pesas 80 kg, las celdas se aplastan al sentarte: ganas apenas 0.6 cm. Apoyas los pies en el mismo lugar que antes.' },
-    { title: 'Tu postura no cambia.', body: 'Ni tu inclinación, ni la distancia al manubrio, ni el ángulo de las rodillas. Sientes la moto exactamente como siempre.' },
-    { title: 'Encajado, no encaramado.', body: 'La base antideslizante y las correas pegan el cojín contra tu asiento. No resbala al frenar ni se mueve en curva: tu moto mantiene su equilibrio.' },
-  ],
-}
 
 export const RUTA_FOR_WHO = {
   title: 'Para quién está pensado',

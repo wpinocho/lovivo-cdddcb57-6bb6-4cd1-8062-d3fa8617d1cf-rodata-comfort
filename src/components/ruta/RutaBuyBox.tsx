@@ -10,10 +10,11 @@ import { getDeliveryRangeLong, DELIVERY_RANGE_LABEL } from "@/lib/delivery-estim
 import { whatsappUrl } from "@/lib/brand"
 import type { Product } from "@/lib/supabase"
 import {
-  RUTA_HERO, RUTA_BRANDS, RUTA_OFFER, RUTA_BULLETS, RUTA_PAYMENTS, RUTA_INFO, RUTA_CTA,
+  RUTA_OFFER, RUTA_BULLETS, RUTA_PAYMENTS, RUTA_INFO, RUTA_CTA,
   RUTA_SPECS, RUTA_ONLY_HERE, RUTA_IMAGES, RUTA_MINI_REVIEWS, RUTA_PHOTO_REVIEWS,
 } from "@/data/rodataRuta"
 import { RutaCTA, SlotImage } from "./RutaUI"
+import { RutaFitSelector } from "./RutaFitSelector"
 
 interface Props {
   logic: any
@@ -29,7 +30,6 @@ const accTrigger = "font-sora font-semibold text-brand-smoke text-sm py-3.5 hove
 const accContent = "text-brand-steel text-sm font-inter leading-relaxed pb-4"
 
 export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, onBuy, ctaRef }: Props) => {
-  const [brand, setBrand] = useState('')
   const [expressAvailable, setExpressAvailable] = useState(false)
   const fm = logic.formatMoney
   const price = logic.currentPrice as number
@@ -55,26 +55,8 @@ export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, 
         </div>
       </div>
 
-      {/* Compatibilidad */}
-      <div className="rounded-xl border border-white/[0.08] bg-brand-graphite p-4 space-y-2.5">
-        <p className="font-sora font-semibold text-brand-offwhite text-sm">¿Es compatible con tu moto?</p>
-        <select value={brand} onChange={e => setBrand(e.target.value)} aria-label="Marca de tu moto"
-          className="w-full rounded-lg bg-brand-carbon border border-white/[0.12] text-brand-offwhite text-sm font-inter px-3 py-2.5 focus:outline-none focus:border-brand-amber">
-          <option value="">Elige la marca de tu moto</option>
-          {RUTA_BRANDS.map(b => <option key={b} value={b}>{b}</option>)}
-        </select>
-        {brand && (brand.startsWith('Otra') ? (
-          <p className="flex items-start gap-2 text-sm font-inter text-brand-amber-light">
-            <MessageSquare size={15} className="mt-0.5 flex-shrink-0" />
-            <span>Se amarra con 2 correas ajustables. <a href={whatsappUrl('Hola, ¿el Rodata Ruta le queda a mi moto? Les mando foto de mi asiento')} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Mándanos foto de tu asiento por WhatsApp</a> y te decimos.</span>
-          </p>
-        ) : (
-          <p className="flex items-center gap-2 text-sm font-inter text-brand-amber-light">
-            <Check size={15} /> {`Compatible con tu ${brand}. Se fija con 2 correas, sin herramientas.`}
-          </p>
-        ))}
-        <p className="text-brand-steel text-xs font-inter">{RUTA_HERO.passengerHint}</p>
-      </div>
+      {/* Compatibilidad: marca + modelo (2026-12-08) */}
+      <RutaFitSelector />
 
       {/* Caja de oferta */}
       <div id="buybox" className="rounded-2xl border-2 border-brand-amber/60 bg-brand-graphite overflow-hidden scroll-mt-24">

@@ -11,7 +11,7 @@ import { useCart } from "@/contexts/CartContext"
 import { useProductBySlug } from "@/hooks/useProductBySlug"
 import { cn } from "@/lib/utils"
 import { SITE_URL, BRAND_NAME } from "@/lib/brand"
-import { RUTA_SLUG, RUTA_PASSENGER_SLUG, RUTA_HERO, RUTA_REVIEW_STATS, RUTA_CTA } from "@/data/rodataRuta"
+import { RUTA_SLUG, RUTA_PASSENGER_SLUG, RUTA_HERO, RUTA_REVIEW_STATS, RUTA_CTA, RUTA_IMAGES } from "@/data/rodataRuta"
 import { RutaBuyBox } from "@/components/ruta/RutaBuyBox"
 import { RutaSections } from "@/components/ruta/RutaSections"
 import { RutaStars, SlotImage } from "@/components/ruta/RutaUI"
@@ -58,6 +58,7 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
   const passenger = useProductBySlug(RUTA_PASSENGER_SLUG)
   const [withPassenger, setWithPassenger] = useState(false)
   const [selectedIdx, setSelectedIdx] = useState(0)
+  const [mobileIdx, setMobileIdx] = useState(0)
   const [showSticky, setShowSticky] = useState(false)
   const ctaRef = useRef<HTMLDivElement>(null)
   const seenCta = useRef(false)
@@ -117,19 +118,19 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
       hideFloatingCartOnMobile
       navLinks={[
         { label: 'Cómo funciona', href: '#ingenieria' },
+        { label: 'Opiniones', href: '#opiniones' },
         { label: 'FAQ', href: '#faq' },
       ]}
+      buyHref="#buybox"
+      logoHref={`/productos/${RUTA_SLUG}`}
+      footerBlurb="Cojín de gel para el asiento de tu moto, de los que hacen Rodata One. Para rodar más kilómetros entre paradas."
+      whatsappMessage="Hola, tengo una duda sobre el cojín Rodata Ruta"
     >
-      {/* Barra de oferta */}
-      {pct && (
-        <div className="bg-brand-amber text-brand-carbon text-center text-xs sm:text-sm font-sora font-bold py-2 px-4">
-          -{pct}% · Envío gratis a todo México · 30 días para probarlo
-        </div>
-      )}
+      {/* Barra naranja de oferta quitada 2026-12-08: repetía el -40% y los 30 días. El -40% va sobre la galería, como Rodata One. */}
 
       {/* HERO: galería + buy box */}
       <section className="bg-brand-carbon">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
             {/* Galería */}
             <div className="space-y-3 lg:sticky lg:top-[80px]">
@@ -137,15 +138,40 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
                 <div className="aspect-square rounded-2xl overflow-hidden"><SlotImage src="" alt="Rodata Ruta" label="sube las fotos al producto en el Dashboard" /></div>
               ) : (
                 <>
-                  <div className="hidden md:block aspect-square rounded-2xl overflow-hidden bg-brand-graphite">
-                    <img src={images[selectedIdx] ?? images[0]} alt="Rodata Ruta, cojín de gel para moto" className="w-full h-full object-cover" loading="eager" fetchPriority="high" />
+                  <div className="hidden md:block relative">
+                    <div className="aspect-square rounded-2xl overflow-hidden bg-brand-graphite">
+                      <img src={images[selectedIdx] ?? images[0]} alt="Rodata Ruta, cojín de gel para moto" className="w-full h-full object-cover" loading="eager" fetchPriority="high" />
+                    </div>
+                    {pct && (
+                      <div className="absolute top-0 left-5 -translate-y-1/2 z-10 bg-brand-amber text-brand-carbon text-sm font-bold px-3.5 py-1.5 rounded-lg font-sora shadow-lg pointer-events-none">-{pct}%</div>
+                    )}
                   </div>
-                  <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-4 px-4" style={{ scrollbarWidth: 'none' }}>
-                    {images.map((img, i) => (
-                      <div key={i} className="flex-shrink-0 w-[calc(100%-32px)] snap-center aspect-square rounded-2xl overflow-hidden bg-brand-graphite">
-                        <img src={img} alt={`Rodata Ruta ${i + 1}`} className="w-full h-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
+                  <div className="md:hidden relative">
+                    <div
+                      className="flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-4 px-4"
+                      style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}
+                      onScroll={(e) => {
+                        const el = e.currentTarget
+                        const w = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? el.clientWidth
+                        setMobileIdx(Math.round(el.scrollLeft / (w + 12)))
+                      }}
+                    >
+                      {images.map((img, i) => (
+                        <div key={i} className="flex-shrink-0 w-[calc(100%-32px)] snap-center aspect-square rounded-2xl overflow-hidden bg-brand-graphite">
+                          <img src={img} alt={`Rodata Ruta ${i + 1}`} className="w-full h-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
+                        </div>
+                      ))}
+                    </div>
+                    {images.length > 1 && (
+                      <div className="flex justify-center gap-1.5 pt-2" aria-hidden="true">
+                        {images.map((_, i) => (
+                          <span key={i} className={cn("h-1.5 rounded-full transition-all duration-300", i === mobileIdx ? "w-4 bg-brand-amber" : "w-1.5 bg-brand-steel/50")} />
+                        ))}
                       </div>
-                    ))}
+                    )}
+                    {pct && (
+                      <div className="absolute top-0 left-5 -translate-y-1/2 z-10 bg-brand-amber text-brand-carbon text-sm font-bold px-3.5 py-1.5 rounded-lg font-sora shadow-lg pointer-events-none">-{pct}%</div>
+                    )}
                   </div>
                   <div className="hidden md:grid grid-cols-6 lg:grid-cols-7 gap-2">
                     {images.map((img, i) => (
@@ -188,7 +214,7 @@ export const RodataRutaPDPUI = ({ logic }: { logic: any }) => {
         onBuy={onBuy}
         disabled={logic.isPriceResolving}
         closing={{
-          image: images[0],
+          image: RUTA_IMAGES.productClean || images[0],
           price: logic.isPriceResolving ? undefined : logic.formatMoney(logic.currentPrice),
           compare: !logic.isPriceResolving && pct ? logic.formatMoney(compare as number) : undefined,
         }}

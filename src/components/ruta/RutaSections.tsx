@@ -1,12 +1,14 @@
-// Secciones bajo el buy box de Rodata Ruta (mismo orden que la PDP de referencia + problema y cierre).
+// Secciones bajo el buy box de Rodata Ruta.
+// Orden (2026-12-08): Ingeniería → Reseñas → Problema → Comparativa → Le queda y no te sube → Instalación → Garantía → FAQ → Cierre.
+// El problema va pegado a la comparativa: su último punto ("el cojín de espuma quedó plano") es la pregunta que ella responde.
 import { Check, X, Wrench, Truck, RotateCcw } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { cn } from "@/lib/utils"
 import { getDeliveryRangeLong } from "@/lib/delivery-estimate"
 import RodataReviews from "@/components/RodataReviews"
 import {
-  RUTA_IMAGES, RUTA_ENGINEERING, RUTA_STORIES, RUTA_COMPARISON, RUTA_COMPAT, RUTA_INSTALL, RUTA_RETURN,
-  RUTA_PHOTO_REVIEWS, RUTA_TEXT_REVIEWS, RUTA_HEIGHT, RUTA_HEIGHT_REVIEW, RUTA_FAQ, RUTA_PROBLEM,
+  RUTA_IMAGES, RUTA_ENGINEERING, RUTA_STORIES, RUTA_COMPARISON, RUTA_FIT, RUTA_INSTALL, RUTA_RETURN,
+  RUTA_PHOTO_REVIEWS, RUTA_TEXT_REVIEWS, RUTA_HEIGHT_REVIEW, RUTA_FAQ, RUTA_PROBLEM,
 } from "@/data/rodataRuta"
 import { Eyebrow, SectionTitle, RutaCTA, SlotImage, RutaStars } from "./RutaUI"
 
@@ -24,34 +26,17 @@ const Wrap = ({ children, className }: { children: React.ReactNode; className?: 
 export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
   return (
     <>
-      {/* 0. Problema (nuevo 2026-12-05) */}
-      <section id="problema" className={cn(DARK, "py-16 lg:py-20 border-t border-white/[0.06]")}>
-        <Wrap className="max-w-3xl">
-          <Eyebrow center>{RUTA_PROBLEM.eyebrow}</Eyebrow>
-          <SectionTitle center className="mb-8">{RUTA_PROBLEM.title}</SectionTitle>
-          <div className="rounded-2xl bg-brand-graphite border border-white/[0.07] p-5 sm:p-6">
-            <p className="font-sora font-bold text-brand-offwhite text-lg mb-4">{RUTA_PROBLEM.listTitle}</p>
-            <ul className="space-y-3">
-              {RUTA_PROBLEM.items.map(it => (
-                <li key={it} className="flex gap-3 text-brand-smoke text-sm sm:text-base font-inter">
-                  <span className="mt-2 h-2 w-2 rounded-full bg-brand-amber flex-shrink-0" />
-                  {it}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 pt-4 border-t border-white/[0.08] text-brand-amber-light font-sora font-semibold text-sm sm:text-base leading-relaxed">{RUTA_PROBLEM.close}</p>
-          </div>
-        </Wrap>
-      </section>
-
-      {/* 1. Ingeniería */}
-      <section id="ingenieria" className={cn(ALT, "py-16 lg:py-20")}>
+      {/* 1. Ingeniería — en celular es carrusel deslizable (antes medía 2.5 pantallas) */}
+      <section id="ingenieria" className={cn(ALT, "py-16 lg:py-20 scroll-mt-20")}>
         <Wrap>
           <Eyebrow>{RUTA_ENGINEERING.eyebrow}</Eyebrow>
-          <SectionTitle className="mb-10">{RUTA_ENGINEERING.title}</SectionTitle>
-          <div className="grid md:grid-cols-3 gap-5">
+          <SectionTitle className="mb-8 md:mb-10">{RUTA_ENGINEERING.title}</SectionTitle>
+          <div
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-1 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pb-0"
+            style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}
+          >
             {RUTA_ENGINEERING.items.map(it => (
-              <article key={it.title} className="rounded-2xl overflow-hidden bg-brand-carbon border border-white/[0.07]">
+              <article key={it.title} className="flex-shrink-0 w-[85%] snap-center md:w-auto rounded-2xl overflow-hidden bg-brand-carbon border border-white/[0.07]">
                 <div className="aspect-square"><SlotImage src={RUTA_IMAGES[it.img]} alt={it.title} label={it.title} className="object-cover" /></div>
                 <div className="p-5">
                   <h3 className="font-sora font-bold text-brand-offwhite text-lg mb-2">{it.title}</h3>
@@ -63,10 +48,16 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
               </article>
             ))}
           </div>
+          <p className="md:hidden text-center text-brand-steel text-xs font-inter mt-3">Desliza para ver las 3 →</p>
         </Wrap>
       </section>
 
-      {/* 2. Historias de riders (solo reseñas reales) */}
+      {/* 2. Opiniones (mismo componente que Rodata One) — justo después de Ingeniería */}
+      {RUTA_PHOTO_REVIEWS.length + RUTA_TEXT_REVIEWS.length > 0 && (
+        <RodataReviews photoReviews={RUTA_PHOTO_REVIEWS} textReviews={RUTA_TEXT_REVIEWS} productName="Rodata Ruta" className="lg:py-20" />
+      )}
+
+      {/* 2b. Historias de riders (solo reseñas reales; hoy vacío = oculto) */}
       {RUTA_STORIES.length > 0 && (
         <section className={cn(DARK, "py-16 lg:py-20")}>
           <Wrap>
@@ -88,13 +79,28 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
         </section>
       )}
 
-      {/* 2b. Opiniones (mismo componente que Rodata One) — justo antes de la comparativa */}
-      {RUTA_PHOTO_REVIEWS.length + RUTA_TEXT_REVIEWS.length > 0 && (
-        <RodataReviews photoReviews={RUTA_PHOTO_REVIEWS} textReviews={RUTA_TEXT_REVIEWS} productName="Rodata Ruta" className="lg:py-20" />
-      )}
+      {/* 3. Problema — antes de la comparativa */}
+      <section id="problema" className={cn(ALT, "py-16 lg:py-20")}>
+        <Wrap className="max-w-3xl">
+          <Eyebrow center>{RUTA_PROBLEM.eyebrow}</Eyebrow>
+          <SectionTitle center className="mb-8">{RUTA_PROBLEM.title}</SectionTitle>
+          <div className="rounded-2xl bg-brand-carbon border border-white/[0.07] p-5 sm:p-6">
+            <p className="font-sora font-bold text-brand-offwhite text-lg mb-4">{RUTA_PROBLEM.listTitle}</p>
+            <ul className="space-y-3">
+              {RUTA_PROBLEM.items.map(it => (
+                <li key={it} className="flex gap-3 text-brand-smoke text-sm sm:text-base font-inter">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-brand-amber flex-shrink-0" />
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 pt-4 border-t border-white/[0.08] text-brand-amber-light font-sora font-semibold text-sm sm:text-base leading-relaxed">{RUTA_PROBLEM.close}</p>
+          </div>
+        </Wrap>
+      </section>
 
-      {/* 3. Comparativa */}
-      <section className={cn(DARK, "py-16 lg:py-20 border-t border-white/[0.06]")}>
+      {/* 4. Comparativa */}
+      <section className={cn(DARK, "py-16 lg:py-20")}>
         <Wrap className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <Eyebrow>{RUTA_COMPARISON.eyebrow}</Eyebrow>
@@ -129,19 +135,38 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
         </Wrap>
       </section>
 
-      {/* 4. Compatible */}
+      {/* 5. Le queda a tu moto y no te sube (antes dos secciones: Compatible + Tu asiento no sube) */}
       <section className={cn(ALT, "py-16 lg:py-20")}>
         <Wrap className="grid lg:grid-cols-2 gap-10 items-center">
-          <div className="aspect-square rounded-2xl overflow-hidden"><SlotImage src={RUTA_IMAGES.compat} alt="Rider con el Rodata Ruta sobre el asiento de fábrica de su moto" label="compatibilidad" /></div>
+          <div className="aspect-square rounded-2xl overflow-hidden"><SlotImage src={RUTA_IMAGES.height} alt="El cojín mide 2.5 cm en reposo y solo 0.6 cm una vez sentado" label="altura" /></div>
           <div>
-            <SectionTitle className="mb-4">{RUTA_COMPAT.title}</SectionTitle>
-            <p className="text-brand-smoke font-inter leading-relaxed mb-6">{RUTA_COMPAT.body}</p>
+            <Eyebrow>{RUTA_FIT.eyebrow}</Eyebrow>
+            <SectionTitle className="mb-4">{RUTA_FIT.title}</SectionTitle>
+            <p className="text-brand-smoke font-inter leading-relaxed mb-6">{RUTA_FIT.body}</p>
+            <div className="space-y-5 mb-8">
+              {RUTA_FIT.points.map(p => (
+                <div key={p.title} className="flex gap-4">
+                  <div className="h-9 w-9 rounded-full bg-brand-amber/15 border border-brand-amber/30 flex items-center justify-center flex-shrink-0"><Check size={16} className="text-brand-amber" /></div>
+                  <div>
+                    <h3 className="font-sora font-bold text-brand-offwhite text-base">{p.title}</h3>
+                    <p className="text-brand-steel text-sm font-inter leading-relaxed mt-1">{p.body}</p>
+                  </div>
+                </div>
+              ))}
+              {RUTA_HEIGHT_REVIEW && (
+                <div className="rounded-2xl bg-brand-carbon border border-white/[0.07] p-5">
+                  <RutaStars count={RUTA_HEIGHT_REVIEW.stars} />
+                  <p className="text-brand-smoke text-sm font-inter leading-relaxed mt-2">«{RUTA_HEIGHT_REVIEW.text}»</p>
+                  <p className="text-brand-offwhite text-xs font-sora font-semibold mt-2">{RUTA_HEIGHT_REVIEW.name}</p>
+                </div>
+              )}
+            </div>
             <RutaCTA onClick={onBuy} disabled={disabled} />
           </div>
         </Wrap>
       </section>
 
-      {/* 5. Instalación */}
+      {/* 6. Instalación (pendiente: video del cliente tipo SelleZen) */}
       <section className={cn(DARK, "py-16 lg:py-20")}>
         <Wrap>
           <SectionTitle center className="mb-10">{RUTA_INSTALL.title}</SectionTitle>
@@ -157,7 +182,7 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
         </Wrap>
       </section>
 
-      {/* 6. 30 días */}
+      {/* 7. 30 días */}
       <section className={cn(ALT, "py-16 lg:py-20")}>
         <Wrap className="grid lg:grid-cols-2 gap-10 items-center">
           <div className="aspect-square rounded-2xl overflow-hidden"><SlotImage src={RUTA_IMAGES.returns} alt="Rider con el Rodata Ruta: 30 días para probarlo" label="30 días" /></div>
@@ -170,38 +195,8 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
         </Wrap>
       </section>
 
-      {/* 8. Altura del asiento */}
-      <section className={cn(DARK, "py-16 lg:py-20")}>
-        <Wrap>
-          <Eyebrow>{RUTA_HEIGHT.eyebrow}</Eyebrow>
-          <SectionTitle className="mb-4">{RUTA_HEIGHT.title}</SectionTitle>
-          <p className="text-brand-smoke font-inter leading-relaxed mb-10 max-w-2xl">{RUTA_HEIGHT.body}</p>
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div className="aspect-square rounded-2xl overflow-hidden"><SlotImage src={RUTA_IMAGES.height} alt="El cojín mide 2.5 cm en reposo y solo 0.6 cm una vez sentado" label="altura" /></div>
-            <div className="space-y-6">
-              {RUTA_HEIGHT.points.map(p => (
-                <div key={p.title} className="flex gap-4">
-                  <div className="h-9 w-9 rounded-full bg-brand-amber/15 border border-brand-amber/30 flex items-center justify-center flex-shrink-0"><Check size={16} className="text-brand-amber" /></div>
-                  <div>
-                    <h3 className="font-sora font-bold text-brand-offwhite text-lg">{p.title}</h3>
-                    <p className="text-brand-steel text-sm font-inter leading-relaxed mt-1">{p.body}</p>
-                  </div>
-                </div>
-              ))}
-              {RUTA_HEIGHT_REVIEW && (
-                <div className="rounded-2xl bg-brand-graphite border border-white/[0.07] p-5">
-                  <RutaStars count={RUTA_HEIGHT_REVIEW.stars} />
-                  <p className="text-brand-smoke text-sm font-inter leading-relaxed mt-2">«{RUTA_HEIGHT_REVIEW.text}»</p>
-                  <p className="text-brand-offwhite text-xs font-sora font-semibold mt-2">{RUTA_HEIGHT_REVIEW.name}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </Wrap>
-      </section>
-
-      {/* 9. FAQ (sección "Para quién está pensado" quitada por el cliente 2026-12-05; copy sigue en RUTA_FOR_WHO) */}
-      <section id="faq" className={cn(DARK, "py-16 lg:py-20")}>
+      {/* 8. FAQ ("Para quién está pensado" quitada por el cliente 2026-12-05; copy sigue en RUTA_FOR_WHO) */}
+      <section id="faq" className={cn(DARK, "py-16 lg:py-20 scroll-mt-20")}>
         <Wrap className="max-w-3xl">
           <SectionTitle center className="mb-8">Respondemos todo antes de que preguntes.</SectionTitle>
           <Accordion type="single" collapsible className="space-y-2">
@@ -215,13 +210,13 @@ export const RutaSections = ({ onBuy, disabled, closing }: Props) => {
         </Wrap>
       </section>
 
-      {/* 10. Cierre con resumen de la oferta (nuevo 2026-12-05) */}
+      {/* 9. Cierre con resumen de la oferta */}
       <section className={cn(ALT, "py-16 lg:py-20")}>
         <Wrap className="max-w-3xl">
           <Eyebrow center>La próxima rodada, completa</Eyebrow>
           <div className="rounded-2xl border-2 border-brand-amber/60 bg-brand-carbon p-5 sm:p-6 grid sm:grid-cols-[200px_1fr] gap-5 items-center">
             <div className="aspect-square rounded-xl overflow-hidden bg-brand-graphite max-w-[240px] w-full mx-auto">
-              <SlotImage src={closing?.image ?? ''} alt="Rodata Ruta sobre el asiento de una moto" className="object-cover" />
+              <SlotImage src={closing?.image ?? ''} alt="Cojín Rodata Ruta" className="object-cover" />
             </div>
             <div className="space-y-4">
               <div>

@@ -54,6 +54,13 @@
 - **Metric to watch**: CVR PDP Ruta → compra y clics al CTA (móvil). Ojo: producto nuevo, sin baseline limpio; cambia también la mezcla de anuncios.
 - **Result**: (leer ~2026-12-12)
 
+### 2026-12-08 — Rodata Ruta: auditoría 2 (orden, encabezado, selector marca + modelo; NO experimento)
+- **Hypothesis**: el botón "Comprar ahora" del encabezado mandaba a Rodata One y el logo a la home de la faja (fuga en escritorio y menú de celular); las reseñas estaban hasta la pantalla 6.3 en celular. Arreglar la fuga, subir la prueba social y personalizar la compatibilidad sube la conversión.
+- **Change**: "Comprar ahora" → `#buybox`; logo se queda en la PDP; footer con anclas de la PDP; menú + "Opiniones"; sin barra naranja y "-40%" en la galería; orden Ingeniería → Reseñas → Problema → Comparativa; carrusel de Ingeniería en celular; secciones de compatibilidad y altura unidas; selector marca + modelo (61 marcas, ~4,100 modelos: Galgo México + lista pública de SelleZen); miniatura limpia; textos (cierre del problema, rabadilla, nota de medidas). Celular: reseñas de la pantalla 6.3 a la 4.1; página de 17.7 a 15.3 pantallas.
+- **Files**: src/templates/EcommerceTemplate.tsx, src/components/BrandLogoLeft.tsx, src/components/ScrollLink.tsx, src/pages/ui/RodataRutaPDPUI.tsx, src/components/ruta/RutaSections.tsx, src/components/ruta/RutaBuyBox.tsx, src/components/ruta/RutaFitSelector.tsx (nuevo), src/data/rodataRuta.ts, src/data/rutaFitment.ts (nuevo)
+- **Metric to watch**: CVR PDP Ruta → compra; clics a `#buybox` desde el encabezado; evento `ruta_moto_seleccionada` (qué motos traen los visitantes).
+- **Result**: (leer ~2026-12-15)
+
 ## Active Experiments
 <!-- A/B tests currently running. Include flag_key, start date, variants, and target metric. -->
 _(Ninguno activo desde 2026-10-07.)_

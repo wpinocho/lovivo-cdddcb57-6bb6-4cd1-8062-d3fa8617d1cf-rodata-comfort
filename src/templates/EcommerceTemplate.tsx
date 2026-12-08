@@ -27,6 +27,13 @@ interface EcommerceTemplateProps {
   hideFloatingCartOnMobile?: boolean
   noPadding?: boolean
   navLinks?: NavLink[]
+  /** Destino de "Comprar ahora" (default: Rodata One). Con "#id" baja a esa sección de la misma página. */
+  buyHref?: string
+  /** Destino del logo (default: inicio). Una PDP lo apunta a sí misma para que el rider no salga a la home. */
+  logoHref?: string
+  /** Texto del footer bajo la marca y mensaje de WhatsApp (default: los de Rodata One). */
+  footerBlurb?: string
+  whatsappMessage?: string
 }
 
 const BUY_URL = '/productos/soporte-lumbar-rodata-one'
@@ -49,6 +56,10 @@ export const EcommerceTemplate = ({
   hideFloatingCartOnMobile = false,
   noPadding = false,
   navLinks,
+  buyHref = BUY_URL,
+  logoHref = '/',
+  footerBlurb = 'Soporte lumbar premium para motociclistas. Diseñado para riders que quieren rodar más y llegar mejor.',
+  whatsappMessage = 'Hola, tengo una duda sobre el Soporte Lumbar Rodata One',
 }: EcommerceTemplateProps) => {
   const cartUI = useCartUISafe()
   const openCart = cartUI?.openCart ?? (() => {})
@@ -57,6 +68,12 @@ export const EcommerceTemplate = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const resolvedNavLinks = navLinks ?? DEFAULT_NAV_LINKS
+  // Logo apuntando a la misma página: en vez de navegar, sube al inicio de la página.
+  const onLogoClick = logoHref !== '/' ? () => window.scrollTo({ top: 0, behavior: 'smooth' }) : undefined
+  const BuyLink = ({ children, onClick, className }: { children: ReactNode; onClick?: () => void; className?: string }) =>
+    buyHref.startsWith('#')
+      ? <ScrollLink to={buyHref} onClick={onClick} className={className}>{children}</ScrollLink>
+      : <Link to={buyHref} onClick={onClick} className={className}>{children}</Link>
 
   const header = (
     <div className={headerClassName}>
@@ -79,7 +96,7 @@ export const EcommerceTemplate = ({
       <div className="bg-brand-carbon py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           {/* Logo */}
-          <BrandLogoLeft />
+          <BrandLogoLeft to={logoHref} onClick={onLogoClick} />
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
@@ -113,11 +130,11 @@ export const EcommerceTemplate = ({
               </button>
             )}
 
-            <Link to={BUY_URL} className="hidden sm:block">
+            <BuyLink className="hidden sm:block">
               <button className="btn-amber text-sm px-5 py-2 amber-glow">
                 Comprar ahora
               </button>
-            </Link>
+            </BuyLink>
 
             {/* Mobile menu toggle */}
             <button
@@ -144,11 +161,11 @@ export const EcommerceTemplate = ({
               </ScrollLink>
             ))}
             <div className="pt-2">
-              <Link to={BUY_URL} onClick={() => setMobileMenuOpen(false)}>
+              <BuyLink onClick={() => setMobileMenuOpen(false)}>
                 <button className="btn-amber w-full text-sm py-3 amber-glow">
                   Comprar ahora
                 </button>
-              </Link>
+              </BuyLink>
             </div>
           </div>
         )}
@@ -168,12 +185,12 @@ export const EcommerceTemplate = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
-            <BrandLogoLeft />
+            <BrandLogoLeft to={logoHref} onClick={onLogoClick} />
             <p className="mt-4 text-brand-smoke text-sm font-medium max-w-xs">
               {BRAND_NAME} · {BRAND_TAGLINE}.
             </p>
             <p className="mt-2 text-brand-steel text-sm leading-relaxed max-w-xs">
-              Soporte lumbar premium para motociclistas. Diseñado para riders que quieren rodar más y llegar mejor.
+              {footerBlurb}
             </p>
             <div className="mt-6">
               <SocialLinks />
@@ -184,14 +201,24 @@ export const EcommerceTemplate = ({
           <div>
             <h3 className="font-sora font-semibold text-brand-smoke text-sm uppercase tracking-widest mb-5">Navegación</h3>
             <div className="space-y-3">
-              {[
-                { label: 'Inicio', href: '/' },
-                { label: 'Cómo funciona', href: '/#como-funciona' },
-                { label: 'Opiniones', href: '/#opiniones' },
-                { label: 'FAQ', href: '/#faq' },
-                { label: 'Rastrear pedido', href: '/orders/track' },
-                ...POLICY_LINKS,
-              ].map((link) => (
+              {(logoHref === '/'
+                ? [
+                    { label: 'Inicio', href: '/' },
+                    { label: 'Cómo funciona', href: '/#como-funciona' },
+                    { label: 'Opiniones', href: '/#opiniones' },
+                    { label: 'FAQ', href: '/#faq' },
+                  ]
+                : resolvedNavLinks
+              ).map((link) => (
+                <ScrollLink
+                  key={link.href}
+                  to={link.href}
+                  className="block text-brand-steel hover:text-brand-smoke text-sm transition-colors"
+                >
+                  {link.label}
+                </ScrollLink>
+              ))}
+              {[{ label: 'Rastrear pedido', href: '/orders/track' }, ...POLICY_LINKS].map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}
@@ -209,7 +236,7 @@ export const EcommerceTemplate = ({
             <p className="text-brand-steel text-sm mb-1">¿Tienes dudas? Escríbenos por WhatsApp.</p>
             <p className="text-brand-smoke text-sm font-medium mb-4">WhatsApp: {WHATSAPP_DISPLAY}</p>
             <a
-              href={whatsappUrl('Hola, tengo una duda sobre el Soporte Lumbar Rodata One')}
+              href={whatsappUrl(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-sm font-medium px-4 py-2.5 rounded transition-colors hover:bg-[#25D366]/20"
