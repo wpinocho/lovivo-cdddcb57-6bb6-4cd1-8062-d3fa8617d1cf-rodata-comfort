@@ -14,13 +14,14 @@
 - Tono: directo, técnico-emocional, sin fluff. Habla como rider, no como médico.
 - **Avatar 1**: rider carretera → PDP · **Avatar 2**: repartidor → `/repartidores`. Tráfico 94% mobile, ~80% Meta Ads.
 - **Política oficial**: 30 días · devolución normal = cliente paga regreso · defectuoso = RODATA cubre · 1er cambio de talla SIN COSTO · reembolso máx 10 días hábiles · envío estándar gratis en MX · preparación 24–48 h.
-- WhatsApp: +52 55 3121 5386. **No existe razón social/RFC/dirección/email públicos — NO inventarlos.**
+- WhatsApp: +52 55 3121 5386 (`whatsappUrl()` en `src/lib/brand.ts`). **No existe razón social/RFC/dirección/email públicos — NO inventarlos.**
 - **Cliente (2026-11-11)**: hablar de QUIÉN se estudió, no de DÓNDE. Anuncios Meta CR-MX-125…138. URL regalo viva hasta agotar muñequeras.
 - **Sin promociones automáticas activas (2026-12-10)**. La única regla (`7653e73d-…` "Rodata One — 2.ª unidad al 50%", bogo) está `active: false`.
 
 ## Design System
 - Dark theme: `brand-carbon` #111315, `brand-graphite` #1D2125, `brand-steel` #5E6670, `brand-smoke` #C7CDD3, `brand-offwhite` #F5F7F8
 - Amber: `brand-amber` #C98B2E / `brand-amber-light` #E5A842 — único acento. Sora (headings), Inter (body).
+- **Token `whatsapp` #25D366 (2026-12-10)** en tailwind → `text-whatsapp`. (Rodata One aún usa `text-[#25D366]` hardcodeado; no tocar.)
 - **Identidad pública — `src/lib/brand.ts`**. Páginas legales: `PolicyLayout.tsx`.
 - **Guía de tallas = FUENTE ÚNICA `src/lib/size-guide.ts`**.
 - Imágenes Supabase: `render/image/public` + `?width=xxx&quality=75`. **⚠️ El render de Supabase RECORTA fotos**. Para fotos que deben verse COMPLETAS usar `storage/v1/object/public/...` (original).
@@ -28,6 +29,7 @@
 - **Videos (2026-12-08)**: comprimir con `videoedit--edit_video` resize 540×960 (vertical) → ~5 MB; servir desde Supabase `store-videos`, NUNCA dejar el mp4 en `public/` (borrar copias staged). Componente `src/components/ruta/RutaInstallVideo.tsx`: `preload="none"`, muted/loop/playsInline, play/pausa por IntersectionObserver, tap = pausa/play, póster webp de un fotograma.
 - **Landings/PDP dedicadas**: ruta estática antes de `/productos/:slug` + `HeadlessProduct`.
 - **PDP Rodata Ruta**: `src/pages/RodataRuta.tsx` → `src/pages/ui/RodataRutaPDPUI.tsx` · `src/components/ruta/RutaBuyBox.tsx` · `RutaSections.tsx` (ingeniería → opiniones → problema → comparativa → le queda/no sube → **instalación con video** → 30 días → FAQ → cierre) · `RutaUI.tsx`. **Copy + fotos + reseñas + video en `src/data/rodataRuta.ts`**.
+- **Buy box Ruta (orden)**: precio → selector moto → caja oferta → bullets → CTA → fotos clientes → trust → mini reseñas → acordeones → **link WhatsApp "¿Tienes dudas?"** → "¿Por qué comprarlo aquí?".
 - **`src/components/RodataReviews.tsx` es REUTILIZABLE**: props `photoReviews`, `textReviews`, `productName`, `className`.
 - **PDP regalo = MISMA `ProductPageUI` con prop `giftOffer`**. Interruptor `GIFT_OFFER_ENABLED` en `src/lib/gift-offer.ts`.
 - **Advertorial** `/lectura/espalda-baja-moto`: standalone, `?v=125…138`. Contenido `src/data/advertorialEspalda.ts`.
@@ -43,7 +45,7 @@
 
 ## Active Plan
 
-### 🪑 Rodata Ruta — PDP CONSTRUIDA 2026-12-05; video de instalación 2026-12-08
+### 🪑 Rodata Ruta — PDP CONSTRUIDA 2026-12-05; video de instalación 2026-12-08; WhatsApp 2026-12-10
 - URL: `/productos/rodata-ruta`.
 - **Siguiente**: miniaturas de la caja de oferta (`offerMain`, `offerCover`, `offerPassenger`); opcional `RUTA_STORIES` / `RUTA_HEIGHT_REVIEW` (p. ej. Arturo A. "sigo llegando bien al piso").
 - Luego: QA móvil (incluye video en iPhone modo ahorro), compra de prueba con y sin pasajero, decidir si quitar `no-listar`.
@@ -54,6 +56,7 @@
 ### 📱 Mejora PDP móvil — Pasos 3–5 pendientes. 🏠 Formulario dirección MX (PLANEADO).
 
 ## Recent Changes
+- **💬 Ruta: link "¿Tienes dudas? Escríbenos por WhatsApp" en la buy box (2026-12-10)**: debajo de los acordeones (medidas/compatibilidad/envío/devolución), antes de "¿Por qué comprarlo aquí?". Mensaje: "Hola, tengo una duda sobre el cojín Rodata Ruta". Texto 14 px (Rodata One usa 12 px). Nuevo token tailwind `whatsapp`.
 - **🛒 Carrito: quitada la promo fantasma "Segunda unidad al 50%" (2026-12-10)**: la regla estaba apagada en la BD pero el carrito la seguía restando (−$400 con 2 piezas) y el checkout no → precio distinto. Causa: `usePriceRules` no filtraba `active`. Ahora filtra activas + vigentes. Afecta carrito lateral, /carrito, cotización PDP y badges.
 - **🔎 Ruta: revisión final antes de pauta (2026-12-08, Claude)**: sin scroll lateral de 320 a 1024 px (reseñas: `min-w-0` + estrellas debajo del nombre, también en Rodata One); H1 celular 26 px (3 líneas); hero 15 px; textos de FAQ/acordeones/Ingeniería/Compatibilidad en `text-brand-smoke/80` (no volver a `text-brand-steel` en párrafos: contraste 2.8:1, público mayor).
 - **🎬 Ruta: video de instalación del cliente en "Se instala en menos de 60 segundos" (2026-12-08)**: original 1080×1920 21 MB → 540×960 5.2 MB; póster = fotograma con cojín puesto. Celular: título → video (máx 300 px) → pasos 2×2. Desktop: video izq (340 px) + pasos en lista der. Carga diferida, sin sonido, en bucle, se pausa fuera de pantalla.
@@ -68,7 +71,6 @@
 - **📦 Confirmación de datos de entrega en /gracias + /pedido/confirmar (2026-12-03)**.
 - **📏 Columna "Tipo" de guía de tallas (2026-12-01)**.
 - **📏 Tallas corregidas S 60–75 … XXL 115–135 (2026-12-01)**.
-- **📏 Talla XXL + guía central `size-guide.ts` (2026-12-01)**.
 
 ## Image Inventory
 - `SB_PROD` = `https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/product-images/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf`
@@ -85,7 +87,7 @@
 ## Known Issues
 - **Rodata One y demás páginas**: NO tocar sus imágenes (2026-12-05).
 - **Carritos guardados (2026-12-10)**: tras publicar, el carrito ya no resta la promo apagada. Verificar en vivo con 2 piezas de Rodata One que carrito = checkout ($1,598).
-- **Rodata Ruta (2026-12-05)**: sin QA de compra. Con pasajero marcado no hay pago exprés. Foto de 30 días y galería dicen "garantía" (imagen del cliente, avisado). Fotos de secciones/reseñas en tamaño original (más peso).
+- **Rodata Ruta (2026-12-05)**: sin QA de compra. Con pasajero marcado no hay pago exprés. Foto de 30 días y galería dicen "garantía" (imagen del cliente, avisado). Acordeón de la buy box se titula "Garantía de 30 días" (revisar contra regla de copy). Fotos de secciones/reseñas en tamaño original (más peso).
 - **Video instalación (2026-12-08)**: se reproduce sin sonido (no se revisó si trae audio). En iPhone con modo ahorro de batería puede no arrancar solo → aparece botón play.
 - **Confirmación de entrega (2026-12-03)**: sin QA con pedido pagado real.
 - **imagegen sin créditos (2026-11-11)**.

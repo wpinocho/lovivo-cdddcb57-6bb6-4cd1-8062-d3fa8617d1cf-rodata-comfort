@@ -206,6 +206,16 @@ export const RutaBuyBox = ({ logic, passenger, withPassenger, setWithPassenger, 
         </AccordionItem>
       </Accordion>
 
+      {/* WhatsApp (igual que Rodata One): justo después de las dudas frecuentes */}
+      <a
+        href={whatsappUrl('Hola, tengo una duda sobre el cojín Rodata Ruta')}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-2 py-1 text-whatsapp text-sm font-inter hover:underline"
+      >
+        <MessageSquare size={15} className="flex-shrink-0" />¿Tienes dudas? Escríbenos por WhatsApp
+      </a>
+
       {/* ¿Por qué comprarlo aquí? (antes "Solo se vende aquí") */}
       <div className="rounded-xl border border-brand-amber/30 bg-brand-amber/[0.06] p-4">
         <p className="font-sora font-bold text-brand-amber text-sm mb-2">{RUTA_ONLY_HERE.title}</p>

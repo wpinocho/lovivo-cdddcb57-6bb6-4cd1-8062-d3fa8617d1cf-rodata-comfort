@@ -89,7 +89,8 @@ export default {
 					offwhite: '#F5F7F8',
 					amber: '#C98B2E',
 					'amber-light': '#E5A842',
-				}
+				},
+				whatsapp: '#25D366'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
