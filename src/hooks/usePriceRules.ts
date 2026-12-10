@@ -13,14 +13,22 @@ export const usePriceRules = () => {
           .from('price_rules')
           .select('id, title, description, rule_type, conditions, applies_to, product_ids, collection_ids, starts_at, ends_at, priority')
           .eq('store_id', STORE_ID)
-          // RLS already filters active + date range
+          // Never trust RLS alone: inactive rules were leaking into the cart
+          // (2026-12-10, BOGO 2.ª unidad 50% apagada pero visible en carrito).
+          .eq('active', true)
 
         if (error) {
           console.error('Error fetching price rules:', error)
           return
         }
 
-        setPriceRules(data || [])
+        const now = Date.now()
+        const live = (data || []).filter(rule => {
+          if (rule.starts_at && new Date(rule.starts_at).getTime() > now) return false
+          if (rule.ends_at && new Date(rule.ends_at).getTime() < now) return false
+          return true
+        })
+        setPriceRules(live)
       } catch (error) {
         console.error('Error fetching price rules:', error)
       } finally {

@@ -16,6 +16,7 @@
 - **Política oficial**: 30 días · devolución normal = cliente paga regreso · defectuoso = RODATA cubre · 1er cambio de talla SIN COSTO · reembolso máx 10 días hábiles · envío estándar gratis en MX · preparación 24–48 h.
 - WhatsApp: +52 55 3121 5386. **No existe razón social/RFC/dirección/email públicos — NO inventarlos.**
 - **Cliente (2026-11-11)**: hablar de QUIÉN se estudió, no de DÓNDE. Anuncios Meta CR-MX-125…138. URL regalo viva hasta agotar muñequeras.
+- **Sin promociones automáticas activas (2026-12-10)**. La única regla (`7653e73d-…` "Rodata One — 2.ª unidad al 50%", bogo) está `active: false`.
 
 ## Design System
 - Dark theme: `brand-carbon` #111315, `brand-graphite` #1D2125, `brand-steel` #5E6670, `brand-smoke` #C7CDD3, `brand-offwhite` #F5F7F8
@@ -35,6 +36,7 @@
 - **Precio distinto por URL = PRODUCTO DUPLICADO en la BD** con tag `no-listar` + redirect.
 - **⚠️ `ecommerce--update-product` con `variants_config` REGENERA IDs de variantes.**
 - `isListableProduct()` filtra `no-listar`. `HeadlessIndex` es FORBIDDEN.
+- **Promociones automáticas**: única fuente `src/hooks/usePriceRules.ts` (carrito lateral, /carrito, PDP, badges). Filtra en código `active = true` + `starts_at/ends_at` (la base de datos NO las filtra sola). Para apagar una promo: `ecommerce--update-price-rule active=false`.
 - Copy devolución: "30 días para devolver", NO "garantía". Sin claims médicos. **NO "Oferta de Lanzamiento"**. Urgencia SOLO real. Vibración: "te cansa menos", PROHIBIDO "elimina".
 - Reseñas: NUNCA inventar. Quejas de logística al final de la lista.
 - **CHECKOUT**: con pedido, totales = valores del pedido (`src/lib/order-totals.ts`). Confirmación de entrega: `ConfirmDeliveryCard` + `/pedido/confirmar?token=`.
@@ -52,6 +54,7 @@
 ### 📱 Mejora PDP móvil — Pasos 3–5 pendientes. 🏠 Formulario dirección MX (PLANEADO).
 
 ## Recent Changes
+- **🛒 Carrito: quitada la promo fantasma "Segunda unidad al 50%" (2026-12-10)**: la regla estaba apagada en la BD pero el carrito la seguía restando (−$400 con 2 piezas) y el checkout no → precio distinto. Causa: `usePriceRules` no filtraba `active`. Ahora filtra activas + vigentes. Afecta carrito lateral, /carrito, cotización PDP y badges.
 - **🔎 Ruta: revisión final antes de pauta (2026-12-08, Claude)**: sin scroll lateral de 320 a 1024 px (reseñas: `min-w-0` + estrellas debajo del nombre, también en Rodata One); H1 celular 26 px (3 líneas); hero 15 px; textos de FAQ/acordeones/Ingeniería/Compatibilidad en `text-brand-smoke/80` (no volver a `text-brand-steel` en párrafos: contraste 2.8:1, público mayor).
 - **🎬 Ruta: video de instalación del cliente en "Se instala en menos de 60 segundos" (2026-12-08)**: original 1080×1920 21 MB → 540×960 5.2 MB; póster = fotograma con cojín puesto. Celular: título → video (máx 300 px) → pasos 2×2. Desktop: video izq (340 px) + pasos en lista der. Carga diferida, sin sonido, en bucle, se pausa fuera de pantalla.
 - **🪑 Ruta: auditoría 2 aplicada (2026-12-08, Claude)**: orden Ingeniería → Reseñas → Problema → Comparativa; Ingeniería en carrusel en celular; "Compatible" + "Tu asiento no sube" unidas (`RUTA_FIT`); sin barra naranja, "-40%" sobre la galería; selector marca + modelo (`RutaFitSelector`, `src/data/rutaFitment.ts`; evento PostHog `ruta_moto_seleccionada`). `EcommerceTemplate` acepta `buyHref`, `logoHref`, `footerBlurb`, `whatsappMessage`.
@@ -66,8 +69,6 @@
 - **📏 Columna "Tipo" de guía de tallas (2026-12-01)**.
 - **📏 Tallas corregidas S 60–75 … XXL 115–135 (2026-12-01)**.
 - **📏 Talla XXL + guía central `size-guide.ts` (2026-12-01)**.
-- **🎁 URL regalo reactivada sin fecha (2026-11-19)**.
-- **🛍️ Logo Buen Fin oficial (2026-11-11)**.
 
 ## Image Inventory
 - `SB_PROD` = `https://ptgmltivisbtvmoxwnhd.supabase.co/storage/v1/render/image/public/product-images/cdddcb57-6bb6-4cd1-8062-d3fa8617d1cf`
@@ -83,6 +84,7 @@
 
 ## Known Issues
 - **Rodata One y demás páginas**: NO tocar sus imágenes (2026-12-05).
+- **Carritos guardados (2026-12-10)**: tras publicar, el carrito ya no resta la promo apagada. Verificar en vivo con 2 piezas de Rodata One que carrito = checkout ($1,598).
 - **Rodata Ruta (2026-12-05)**: sin QA de compra. Con pasajero marcado no hay pago exprés. Foto de 30 días y galería dicen "garantía" (imagen del cliente, avisado). Fotos de secciones/reseñas en tamaño original (más peso).
 - **Video instalación (2026-12-08)**: se reproduce sin sonido (no se revisó si trae audio). En iPhone con modo ahorro de batería puede no arrancar solo → aparece botón play.
 - **Confirmación de entrega (2026-12-03)**: sin QA con pedido pagado real.
@@ -95,4 +97,4 @@
 - **[ALTA]** QA confirmación de entrega. Apagar URL regalo al agotar. QA URL regalo y XXL.
 - **[ALTA]** Advertorial QA 14 variantes + embudo PostHog. QA links de pago. Formulario dirección MX.
 - **[MEDIA]** Advertorial repartidores. Muñequeras precio final. Merchant Center. **[CRÍTICA]** decisión `DEDE`.
-- **[BAJA]** Borrar `PackOfferSelector.tsx`, `GiftPDPUI.tsx`, `GiftCountdown.tsx`, `DeliveryLandingUI.tsx`.
+- **[BAJA]** Borrar `PackOfferSelector.tsx`, `GiftPDPUI.tsx`, `GiftCountdown.tsx`, `DeliveryLandingUI.tsx`, experimento `rodata-one-pack-presentation.json` (concluido).
