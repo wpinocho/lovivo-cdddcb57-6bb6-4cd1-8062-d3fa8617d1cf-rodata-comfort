@@ -8,7 +8,7 @@ const ShippingPolicy = () => (
     title="Política de Envíos"
     metaTitle="Política de envíos"
     description="Envío estándar gratis en México donde exista cobertura. Preparación en 24–48 h hábiles y número de seguimiento para tu pedido."
-    updated="Última actualización: septiembre 2026 · Aplica para pedidos en México"
+    updated="Última actualización: diciembre 2026 · Aplica para pedidos en México"
   >
     <PolicySection title="1. Costo de envío">
       <p>
@@ -41,7 +41,21 @@ const ShippingPolicy = () => (
       </p>
     </PolicySection>
 
-    <PolicySection title="6. Contacto">
+    <PolicySection title="6. Dirección incorrecta o incompleta">
+      <ul className="list-disc pl-6 space-y-2">
+        <li>Si te equivocaste en tu dirección, escríbenos por <PolicyLink href={WHATSAPP_URL}>WhatsApp</PolicyLink>. Puedes corregirla sin costo mientras no hayamos generado la guía.</li>
+        <li>Si el paquete regresa porque la dirección estaba incompleta o mal escrita, el segundo envío corre por tu cuenta.</li>
+        <li>Si tu dirección era correcta y la paquetería falló, te lo reenviamos gratis.</li>
+      </ul>
+    </PolicySection>
+
+    <PolicySection title="7. Paquete perdido">
+      <p>
+        Si tu paquete se pierde, abrimos un reclamo con la paquetería. Si se confirma que se perdió, te enviamos otro <strong>sin costo</strong>. Si el rastreo dice &quot;entregado&quot; y no lo recibiste, escríbenos por WhatsApp y lo revisamos contigo caso por caso.
+      </p>
+    </PolicySection>
+
+    <PolicySection title="8. Contacto">
       <p>
         ¿Dudas sobre tu envío? Escríbenos por <PolicyLink href={WHATSAPP_URL}>WhatsApp al {WHATSAPP_DISPLAY}</PolicyLink>.
       </p>

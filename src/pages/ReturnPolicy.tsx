@@ -8,7 +8,7 @@ const ReturnPolicy = () => (
     title="Política de Devoluciones y Cambios"
     metaTitle="Política de devoluciones y cambios"
     description={`Tienes 30 días desde que recibes tu pedido para devolverlo o cambiar de talla. Primer cambio de talla sin costo. Reembolso al método de pago original.`}
-    updated="Última actualización: septiembre 2026 · Aplica para pedidos en México"
+    updated="Última actualización: diciembre 2026 · Aplica para pedidos en México"
   >
     <PolicySection title="1. Plazo">
       <p>
@@ -57,7 +57,19 @@ const ReturnPolicy = () => (
       </ul>
     </PolicySection>
 
-    <PolicySection title="7. Contacto">
+    <PolicySection title="7. Si tu producto llega dañado">
+      <p>
+        Mándanos por <PolicyLink href={WHATSAPP_URL}>WhatsApp</PolicyLink> una foto del producto y otra de la caja dentro de las <strong>72 horas</strong> siguientes a recibirlo, y te enviamos un reemplazo <strong>sin costo</strong>.
+      </p>
+    </PolicySection>
+
+    <PolicySection title="8. Cancelaciones">
+      <p>
+        Si cancelas tu pedido antes de que generemos la guía de envío, te reembolsamos el <strong>100%</strong>. Si ya se generó la guía, lo tratamos como una devolución.
+      </p>
+    </PolicySection>
+
+    <PolicySection title="9. Contacto">
       <p>
         ¿Dudas? Escríbenos por <PolicyLink href={WHATSAPP_URL}>WhatsApp al {WHATSAPP_DISPLAY}</PolicyLink>. Te respondemos lo antes posible.
       </p>
