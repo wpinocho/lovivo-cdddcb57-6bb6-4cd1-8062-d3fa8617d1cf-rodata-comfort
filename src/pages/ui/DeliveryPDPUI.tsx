@@ -474,7 +474,7 @@ export const DeliveryPDPUI = ({ logic }: DeliveryPDPUIProps) => {
               </div>
 
               {/* WhatsApp link */}
-              <a href="https://wa.me/525531215386?text=Hola,%20soy%20repartidor%20y%20tengo%20una%20pregunta%20sobre%20el%20Rodata%20One" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#25D366] text-xs font-inter hover:underline">
+              <a href="https://wa.me/525559394246?text=Hola,%20soy%20repartidor%20y%20tengo%20una%20pregunta%20sobre%20el%20Rodata%20One" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#25D366] text-xs font-inter hover:underline">
                 <MessageSquare size={13}/>¿Tienes dudas? Escríbenos por WhatsApp
               </a>
             </div>

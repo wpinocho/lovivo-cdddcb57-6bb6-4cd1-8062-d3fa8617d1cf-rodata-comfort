@@ -14,7 +14,7 @@
 - Tono: directo, técnico-emocional, sin fluff. Habla como rider, no como médico.
 - **Avatar 1**: rider carretera → PDP · **Avatar 2**: repartidor → `/repartidores`. Tráfico 94% mobile, ~80% Meta Ads.
 - **Política oficial**: 30 días · devolución normal = cliente paga regreso · defectuoso = RODATA cubre · 1er cambio de talla SIN COSTO · reembolso máx 10 días hábiles · envío estándar gratis en MX · preparación 24–48 h.
-- WhatsApp: +52 55 3121 5386 (`whatsappUrl()` en `src/lib/brand.ts`). **No existe razón social/RFC/dirección/email públicos — NO inventarlos.**
+- WhatsApp: +52 55 5939 4246 (`whatsappUrl()` en `src/lib/brand.ts`). **No existe razón social/RFC/dirección/email públicos — NO inventarlos.**
 - **Cliente (2026-11-11)**: hablar de QUIÉN se estudió, no de DÓNDE. Anuncios Meta CR-MX-125…138. URL regalo viva hasta agotar muñequeras.
 - **Sin promociones automáticas activas (2026-12-10)**. La única regla (`7653e73d-…` "Rodata One — 2.ª unidad al 50%", bogo) está `active: false`.
 

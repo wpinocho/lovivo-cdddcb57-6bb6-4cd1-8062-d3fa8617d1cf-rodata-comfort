@@ -8,8 +8,8 @@ export const BRAND_NAME = 'RODATA'
 export const SITE_URL = 'https://rodata.store'
 export const BRAND_TAGLINE = 'Tienda online mexicana de productos para motociclistas'
 
-export const WHATSAPP_DISPLAY = '+52 55 3121 5386'
-export const WHATSAPP_NUMBER = '525531215386'
+export const WHATSAPP_DISPLAY = '+52 55 5939 4246'
+export const WHATSAPP_NUMBER = '525559394246'
 
 export const whatsappUrl = (message?: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ''}`
