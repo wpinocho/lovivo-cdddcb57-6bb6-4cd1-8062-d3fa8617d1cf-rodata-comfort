@@ -7,7 +7,7 @@ const ReturnPolicy = () => (
   <PolicyLayout
     title="Política de Devoluciones y Cambios"
     metaTitle="Política de devoluciones y cambios"
-    description={`Tienes 30 días desde que recibes tu pedido para devolverlo o cambiar de talla. Primer cambio de talla sin costo. Reembolso al método de pago original.`}
+    description={`Tienes 30 días desde que recibes tu pedido para devolverlo o cambiar de talla. El envío de la nueva talla corre por nuestra cuenta. Reembolso al método de pago original.`}
     updated="Última actualización: diciembre 2026 · Aplica para pedidos en México"
   >
     <PolicySection title="1. Plazo">
@@ -36,10 +36,10 @@ const ReturnPolicy = () => (
 
     <PolicySection title="4. Cambios de talla">
       <p>
-        <strong>Tu primer cambio de talla dentro de los 30 días es sin costo para ti.</strong> {BRAND_NAME} cubre el envío de regreso del producto y el envío de la nueva talla.
+        Para cambiar de talla, nos mandas el producto a nuestro almacén por la paquetería que prefieras; <strong>el envío de regreso corre por tu cuenta</strong>. La nueva talla y su envío corren por cuenta de {BRAND_NAME}.
       </p>
       <p>
-        En cuanto tu paquete viene en camino a nuestro almacén, te enviamos la nueva talla. No tienes que esperar a que llegue el producto original.
+        En cuanto nos mandas por WhatsApp la prueba de envío (tu número de guía o comprobante), te enviamos la nueva talla. No tienes que esperar a que llegue el producto original.
       </p>
     </PolicySection>
 
@@ -53,7 +53,7 @@ const ReturnPolicy = () => (
       <ul className="list-disc pl-6 space-y-2">
         <li><strong>Devolución normal:</strong> el envío de regreso a nuestro almacén corre por tu cuenta.</li>
         <li><strong>Producto defectuoso o equivocado:</strong> {BRAND_NAME} cubre todos los costos de envío.</li>
-        <li><strong>Primer cambio de talla dentro de 30 días:</strong> sin costo para ti.</li>
+        <li><strong>Cambio de talla dentro de 30 días:</strong> el envío de regreso corre por tu cuenta; el envío de la nueva talla corre por cuenta de {BRAND_NAME}.</li>
       </ul>
     </PolicySection>
 
