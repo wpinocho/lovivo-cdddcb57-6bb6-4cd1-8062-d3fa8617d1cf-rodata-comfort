@@ -19,6 +19,7 @@ import { usePriceRules } from "@/hooks/usePriceRules"
 import { calcCartPricing, cartLineDisplay } from "@/lib/cart-pricing"
 import { BOGOGiftBanner } from "@/components/ui/BOGOGiftBanner"
 import { isGiftProductId } from "@/lib/gift-offer"
+import { WristCartOffer } from "@/components/WristCartOffer"
 
 interface CartSidebarProps {
   isOpen: boolean
@@ -291,6 +292,7 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
                     </CardContent>
                   </Card>
                 ))}
+                <WristCartOffer formatMoney={formatMoney} />
               </div>
 
               <div className="p-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>

@@ -12,6 +12,7 @@ import { Link } from "react-router-dom"
 import { cn } from "@/lib/utils"
 import { SIZE_GUIDE, getSizeKey, findSizeRow } from "@/lib/size-guide"
 import { SizeButtons } from "@/components/pdp/SizeButtons"
+import { WristAddonCard } from "@/components/pdp/WristAddonCard"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { getDeliveryRangeLong, DELIVERY_RANGE_LABEL } from "@/lib/delivery-estimate"
 import RodataReviews from "@/components/RodataReviews"
@@ -116,6 +117,8 @@ const Stars = ({ count, size = 14 }: { count: number; size?: number }) => (
 interface ProductPageUIProps {
   /** Only on the gift URL: renders gift blocks (kit image, badge, card, section, drawer). */
   giftOffer?: { value: number | null }
+  /** Optional paid extra (UI experiment, see ProductPageWithAddon). Absent → page as always. */
+  wristAddon?: { selected: boolean; price: number; standalonePrice: number | null; onToggle: () => void }
   logic: {
     product: any; loading: boolean; notFound: boolean
     selected: Record<string, string>; quantity: number; matchingVariant: any
@@ -133,7 +136,7 @@ interface ProductPageUIProps {
   }
 }
 
-export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
+export const ProductPageUI = ({ logic, giftOffer, wristAddon }: ProductPageUIProps) => {
   const isGift = !!giftOffer
   const giftValue = giftOffer?.value ?? null
   const [giftOpen, setGiftOpen] = useState(false)
@@ -197,7 +200,10 @@ export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
   useEffect(() => { window.scrollTo(0, 0) }, [])
 
   // Pack experiment (2nd unit 50%) concluded 2026-10-07 — control won: single-unit PDP.
-  const ctaPrice: number = logic.currentPrice
+  // With the extra ticked, every price next to a button shows the full total to be charged.
+  const addonSelected = !!wristAddon?.selected
+  const ctaPrice: number = addonSelected ? logic.purchaseQuote : logic.currentPrice
+  const ctaCompareAt: number | null | undefined = addonSelected ? null : logic.currentCompareAt
 
   if (logic.loading) return (
     <EcommerceTemplate>
@@ -387,6 +393,10 @@ export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
                     </div>
                   ))}
                 </div>
+              )}
+
+              {wristAddon && (
+                <WristAddonCard {...wristAddon} formatMoney={logic.formatMoney} disabled={ctaDisabled} />
               )}
 
               {/* Quantity */}
@@ -674,11 +684,12 @@ export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
             {logic.isPriceResolving ? (
               <Skeleton className="h-10 w-40" />
             ) : (
-              <span className="font-sora font-bold text-brand-offwhite text-4xl">{logic.formatMoney(logic.currentPrice)}</span>
+              <span className="font-sora font-bold text-brand-offwhite text-4xl">{logic.formatMoney(ctaPrice)}</span>
             )}
-            {!logic.isPriceResolving && logic.currentCompareAt && logic.currentCompareAt > logic.currentPrice && <span className="text-brand-steel text-xl line-through font-inter">{logic.formatMoney(logic.currentCompareAt)}</span>}
+            {!logic.isPriceResolving && ctaCompareAt && ctaCompareAt > logic.currentPrice && <span className="text-brand-steel text-xl line-through font-inter">{logic.formatMoney(ctaCompareAt)}</span>}
           </div>
           {isGift && <GiftFinalCtaLine />}
+          {addonSelected && <p className="text-brand-smoke text-sm font-inter -mt-4 mb-7">Incluye el par de muñequeras</p>}
           <button onClick={handlePrimary} disabled={ctaDisabled} className="btn-amber-lg amber-glow font-sora text-base px-12 disabled:opacity-60 disabled:cursor-not-allowed">Comprar ahora{giftSuffix}<ChevronRight size={18}/></button>
         </div>
       </section>
@@ -696,7 +707,7 @@ export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
                   ) : (
                     <span className="font-sora font-bold text-brand-offwhite">{logic.formatMoney(ctaPrice)}{isGift && <span className="text-brand-amber"> + regalo</span>}</span>
                   )}
-                  {!logic.isPriceResolving && logic.currentCompareAt && logic.currentCompareAt > logic.currentPrice && <span className="text-brand-steel text-sm line-through font-inter">{logic.formatMoney(logic.currentCompareAt)}</span>}
+                  {!logic.isPriceResolving && ctaCompareAt && ctaCompareAt > logic.currentPrice && <span className="text-brand-steel text-sm line-through font-inter">{logic.formatMoney(ctaCompareAt)}</span>}
                 </div>
               </div>
               <div className="flex items-center gap-3 flex-shrink-0">
@@ -711,7 +722,7 @@ export const ProductPageUI = ({ logic, giftOffer }: ProductPageUIProps) => {
                 ) : (
                   <p className="font-sora font-bold text-brand-offwhite text-sm">{logic.formatMoney(ctaPrice)}{isGift && <span className="text-brand-amber"> + regalo</span>}</p>
                 )}
-                <p className="text-brand-steel text-xs font-inter truncate">{isGift ? `Incluye ${GIFT_NAME_SHORT} gratis` : logic.product.title}</p>
+                <p className="text-brand-steel text-xs font-inter truncate">{isGift ? `Incluye ${GIFT_NAME_SHORT} gratis` : addonSelected ? 'Faja + muñequeras' : logic.product.title}</p>
               </div>
               <button onClick={handlePrimary} disabled={ctaDisabled} className="btn-amber amber-glow font-sora flex-shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"><ShoppingCart size={14}/>Comprar ahora</button>
             </div>
