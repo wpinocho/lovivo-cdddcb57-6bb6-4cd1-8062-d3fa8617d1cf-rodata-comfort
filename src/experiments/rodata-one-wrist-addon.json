@@ -3,7 +3,7 @@
   "name": "Rodata One — muñequeras como extra opcional a $199",
   "flag_key": "exp-cdddcb57-one-wrist-addon",
   "type": "ui",
-  "status": "paused",
+  "status": "active",
   "hypothesis": "Con la oferta de muñequeras ya en el carrito para todos, mostrar además el par como extra opcional a $199 debajo de la talla sube la contribución por visitante (pedidos x 388 + pares x 104, contando pares en las dos mitades) sin bajar los pedidos lo suficiente para borrarla.",
   "target": {
     "route": "/productos/soporte-lumbar-rodata-one",
