@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tag, X, ShoppingBag, Loader2, RefreshCw, ChevronDown, ChevronUp, Lock, Truck, Gift } from "lucide-react";
 import { isGiftProductId } from "@/lib/gift-offer";
+import { isLastBeltWithWristAddon } from "@/lib/wrist-addon";
 import { Badge } from "@/components/ui/badge";
 import { CartAppliedRules } from "@/components/ui/CartAppliedRules";
 import { useNavigate } from "react-router-dom";
@@ -563,8 +564,8 @@ export default function CheckoutUI() {
                                   variant="outline"
                                   size="sm"
                                   className="w-8 h-8 p-0 border-white/[0.15] text-brand-smoke bg-transparent hover:bg-white/[0.06] hover:text-brand-offwhite"
-                                  disabled={logic.quantityLocked || logic.updatingItems.has(item.key)}
-                                  aria-disabled={logic.quantityLocked || logic.updatingItems.has(item.key)}
+                                  disabled={logic.quantityLocked || logic.updatingItems.has(item.key) || isLastBeltWithWristAddon(item, logic.summaryItems)}
+                                  aria-disabled={logic.quantityLocked || logic.updatingItems.has(item.key) || isLastBeltWithWristAddon(item, logic.summaryItems)}
                                   onClick={() => logic.updateOrderQuantity(item.key, item.quantity - 1)}
                                 >
                                   -

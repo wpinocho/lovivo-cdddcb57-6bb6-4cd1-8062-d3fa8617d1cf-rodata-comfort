@@ -59,6 +59,8 @@ export function captureExperimentExposure(input: ExperimentExposureInput) {
   const { experiment_key: experimentKey, experiment_variant: variant, ...rest } = input;
 
   if (!experimentKey || !isExperimentVariantKey(variant)) return;
+  // Preview links (?lovivo_exp=…&lovivo_variant=…) show a variant without counting as a visitor
+  if (getExperimentPreview()) return;
 
   posthog.capture(
     'experiment_exposure',
